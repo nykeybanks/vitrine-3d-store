@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vitrine 3D Virtual Store — Design Tokens & UI Layer Styles
+   QYXstore 3D Virtual Store — Design Tokens & UI Layer Styles
    ========================================================================== */
 
 :root {
@@ -7,8 +7,8 @@
   --vs-wall: #e8e1d6;
   --vs-floor: #a89e91;
   --vs-wood: #bc9f7c;
-  --vs-feature: #26342d;
-  --vs-metal: #b8955a;
+  --vs-feature: #1c2429;
+  --vs-metal: #c4a265;
   --vs-glow: #ffd49a;
   --vs-logo-ink: #efe5cf;
   --vs-ok: #2f9e4f;

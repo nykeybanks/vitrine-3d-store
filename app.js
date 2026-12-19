@@ -112,10 +112,10 @@ function createConeTexture() {
 }
 
 /* ==========================================================================
-   Vitrine 3D Virtual Store Controller
+   QYXstore 3D Virtual Store Controller
    ========================================================================== */
 
-class VitrineStore {
+class QYXStore {
   constructor(root, products) {
     this.root = root;
     this.items = products;
@@ -195,7 +195,7 @@ class VitrineStore {
       this.wireEvents();
       this.startLoop();
     } catch (err) {
-      console.warn('[Vitrine] Falling back to 2D grid:', err);
+      console.warn('[QYXstore] Falling back to 2D grid:', err);
       this.root.classList.add('is-flat');
     }
   }
@@ -291,7 +291,7 @@ class VitrineStore {
     const floorTex = createPlasterTexture(FLOOR_HEX, 0.65);
     const woodTex = createWoodTexture(WOOD_HEX);
     const coneTex = createConeTexture();
-    const logoTex = createWallSignTexture('VITRINE', LOGO_HEX);
+    const logoTex = createWallSignTexture('QYXSTORE', LOGO_HEX);
 
     const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.88, metalness: 0.02 });
     const featureMat = new THREE.MeshStandardMaterial({ map: featureTex, roughness: 0.84, metalness: 0.05 });
@@ -356,7 +356,7 @@ class VitrineStore {
     ledStrip.position.set(0, H - 0.02, -1.4);
     this.scene.add(ledStrip);
 
-    // Illuminated VITRINE Wall Logo
+    // Illuminated QYXSTORE Wall Logo
     const logoPlane = new THREE.Mesh(
       new THREE.PlaneGeometry(2.8, 0.7),
       new THREE.MeshBasicMaterial({ map: logoTex, transparent: true })
@@ -1346,8 +1346,8 @@ class VitrineStore {
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const root = document.getElementById('vitrine-store');
+  const root = document.getElementById('qyx-store');
   if (root) {
-    new VitrineStore(root, buildProducts());
+    new QYXStore(root, buildProducts());
   }
 });

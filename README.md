@@ -1,54 +1,42 @@
-# Vitrine 3D Virtual Boutique Store
+# QYXstore
 
-An interactive walk-in 3D boutique storefront built with **HTML5**, **CSS3 Glassmorphism**, **Three.js**, and **GSAP 3**. Shoppers explore a warmly lit architectural room featuring a brass clothing rail, caps pegboard, floating oak bag shelves, a dark recessed shoe niche, volumetric spotlight cones, and a potted olive tree.
+An interactive QYXstore-branded 3D boutique concept, adapted from [Vitrine](https://github.com/smshaown/vitrine-3d-store) by [smshaown](https://github.com/smshaown).
 
----
+## Run locally
 
-## Key Features
+From this directory:
 
-- **Walk-in 3D Boutique Room (`Three.js`):**
-  - Procedural plaster walls, forest-green feature wall (`#26342d`), polished concrete floor, warm oak plinth, illuminated `VITRINE` signage, and volumetric additive spotlight cones.
-  - Four interactive spatial zones: **Clothing** (brass rail with wooden hangers), **Caps** (wooden pegboard), **Bags** (floating oak shelves), and **Shoes** (recessed dark niche).
-- **Smooth Camera Choreography & Hover Physics:**
-  - Floating frosted-glass bottom menu (`Store`, `Clothing`, `Caps`, `Bags`, `Shoes`) smoothly glides the camera to each wall.
-  - Pointer drag orbits the room or pans along shelves; hovering any item steps it forward off the rail with a 3D-projected floating caption pill.
-- **Glassmorphic Product Drawer & Live 3D Color Swapping:**
-  - Frosted glass side panel (`backdrop-filter: blur(22px) saturate(1.5)`) on desktop and pull-down bottom sheet (`≤760px`) on mobile.
-  - Selecting a color swatch swaps the 3D garment's texture live inside the room.
-  - Gallery thumbnail strip with full-screen zoom lightbox, size availability matrix, subscription option support, quantity stepper, and **GSAP fly-to-cart arc animation**.
-- **Resilient & Accessible:**
-  - Automatic WebGL2 / context-loss fallback to a clean 2D product grid (`.is-flat`).
-  - Focus-revealed keyboard product list, `Escape` / Arrow key shortcuts, and `prefers-reduced-motion` support.
-
----
-
-## Project Structure
-
-```text
-vitrine-3d-store/
-├── index.html    # Semantic HTML5, SEO/OpenGraph/JSON-LD, GSAP 3 CDN
-├── styles.css    # Design tokens, glassmorphic drawer, mobile sheet & fallback grid
-├── data.js       # 26 curated products across Clothing, Caps, Bags & Shoes
-├── app.js        # Three.js 3D room, raycasting, camera damping & GSAP fly-to-cart
-└── README.md
+```sh
+python3 -m http.server 8765
 ```
 
----
+Open `http://localhost:8765`. No build step is required. An internet connection is needed for Three.js, GSAP and Google Fonts, which are loaded from their original external providers.
 
-## Quick Start
+## Included
 
-Because `app.js` uses native ES Modules (`type="module"`), serve the folder over HTTP:
+- QYXstore masthead, favicon, metadata and illuminated 3D wall signage.
+- Charcoal feature wall and warm gold fixtures.
+- Original room navigation, product drawers, variants, galleries and shopping-bag animation.
+- Original sample products and images, with QYX-prefixed product names.
+- Original responsive styles, reduced-motion behavior and 2D fallback implementation.
 
-```bash
-git clone https://github.com/smshaown/vitrine-3d-store.git
-cd vitrine-3d-store
-python -m http.server 8765
+## Demo only
+
+Products, prices, materials, stock and purchase options are sample data, not a verified QYX catalog. The shopping bag is an in-memory counter, resets on reload, and does not store orders. There is no checkout, payment processing, inventory service or backend. Replace the sample catalog in `data.js` and images in `img/` before a commercial launch.
+
+## Checks
+
+With Node.js 20 or newer:
+
+```sh
+node --test tests/brand.test.mjs
+node --check --input-type=module < app.js
+node --check --input-type=module < data.js
+node --check --input-type=module < textures.js
 ```
 
-Then open `http://localhost:8765` in your browser.
+These checks cover branding, DOM hooks, catalog structure and local image paths, not rendered 3D behavior. This package has not been deployed or browser-verified.
 
----
+## Source and rights
 
-## Author
-
-- GitHub: [@smshaown](https://github.com/smshaown)
+See `SOURCE-NOTICE.md`. No license file was present in the inspected upstream revision. Public source availability does not itself grant commercial redistribution rights. Confirm permission for the source and bundled imagery with the original author before publishing. No new license is granted for upstream material by this adaptation.

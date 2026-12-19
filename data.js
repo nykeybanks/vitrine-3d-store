@@ -13,7 +13,7 @@ export function buildProducts() {
     {
       id: 'g1',
       cat: 'clothing',
-      title: 'Heavyweight Hoodie',
+      title: 'QYX Heavyweight Hoodie',
       kind: '480gsm organic fleece',
       image: `${IMG_DIR}g1-front.webp`,
       price: 98,
@@ -34,7 +34,7 @@ export function buildProducts() {
     {
       id: 'g2',
       cat: 'clothing',
-      title: 'Bone Hoodie',
+      title: 'QYX Bone Hoodie',
       kind: 'Brushed organic cotton',
       image: `${IMG_DIR}g2-front.webp`,
       price: 98,
@@ -44,7 +44,7 @@ export function buildProducts() {
     {
       id: 'g3',
       cat: 'clothing',
-      title: 'Navy Puffer',
+      title: 'QYX Navy Puffer',
       kind: 'Recycled down fill',
       image: `${IMG_DIR}g3-front.webp`,
       price: 215,
@@ -54,7 +54,7 @@ export function buildProducts() {
     {
       id: 'g4',
       cat: 'clothing',
-      title: 'Black Overshirt',
+      title: 'QYX Black Overshirt',
       kind: 'Heavyweight wool twill',
       image: `${IMG_DIR}g8-front.webp`,
       price: 165,
@@ -63,7 +63,7 @@ export function buildProducts() {
     {
       id: 'g5',
       cat: 'clothing',
-      title: 'Sherpa Jacket',
+      title: 'QYX Sherpa Jacket',
       kind: 'Cream fleece / leather pocket',
       image: `${IMG_DIR}g9-front.webp`,
       price: 185,
@@ -72,7 +72,7 @@ export function buildProducts() {
     {
       id: 'g6',
       cat: 'clothing',
-      title: 'Cable Cardigan',
+      title: 'QYX Cable Cardigan',
       kind: 'Merino wool knit',
       image: `${IMG_DIR}g10-front.webp`,
       price: 148,
@@ -81,7 +81,7 @@ export function buildProducts() {
     {
       id: 'g7',
       cat: 'clothing',
-      title: 'Puffer Vest',
+      title: 'QYX Puffer Vest',
       kind: 'Matte ripstop shell',
       image: `${IMG_DIR}g12-front.webp`,
       price: 135,
@@ -90,7 +90,7 @@ export function buildProducts() {
     {
       id: 'g8',
       cat: 'clothing',
-      title: 'Sage Linen Shirt',
+      title: 'QYX Sage Linen Shirt',
       kind: 'Washed Belgian linen',
       image: `${IMG_DIR}g13-front.webp`,
       price: 112,
@@ -99,7 +99,7 @@ export function buildProducts() {
     {
       id: 'g9',
       cat: 'clothing',
-      title: 'Denim Trucker',
+      title: 'QYX Denim Trucker',
       kind: '14oz selvedge denim',
       image: `${IMG_DIR}g16-front.webp`,
       price: 175,
@@ -108,7 +108,7 @@ export function buildProducts() {
     {
       id: 'g10',
       cat: 'clothing',
-      title: 'Camel Overcoat',
+      title: 'QYX Camel Overcoat',
       kind: 'Double-faced wool blend',
       image: `${IMG_DIR}g19-front.webp`,
       price: 340,
@@ -119,7 +119,7 @@ export function buildProducts() {
     {
       id: 'c1',
       cat: 'caps',
-      title: 'Navy Cap',
+      title: 'QYX Navy Cap',
       kind: 'Navy cotton twill',
       image: `${IMG_DIR}cap-1.webp`,
       price: 34,
@@ -128,7 +128,7 @@ export function buildProducts() {
     {
       id: 'c2',
       cat: 'caps',
-      title: 'Red Cap',
+      title: 'QYX Red Cap',
       kind: 'Washed crimson twill',
       image: `${IMG_DIR}cap-2.webp`,
       price: 34,
@@ -137,7 +137,7 @@ export function buildProducts() {
     {
       id: 'c3',
       cat: 'caps',
-      title: 'Bone Cap',
+      title: 'QYX Bone Cap',
       kind: 'Unbleached canvas',
       image: `${IMG_DIR}cap-3.webp`,
       price: 36,
@@ -146,7 +146,7 @@ export function buildProducts() {
     {
       id: 'c4',
       cat: 'caps',
-      title: 'Forest Cap',
+      title: 'QYX Forest Cap',
       kind: 'Brushed heavy cotton',
       image: `${IMG_DIR}cap-4.webp`,
       price: 36,
@@ -155,7 +155,7 @@ export function buildProducts() {
     {
       id: 'c5',
       cat: 'caps',
-      title: 'Black Bucket Hat',
+      title: 'QYX Black Bucket Hat',
       kind: 'Water-repellent nylon',
       image: `${IMG_DIR}cap-5.webp`,
       price: 42,
@@ -164,7 +164,7 @@ export function buildProducts() {
     {
       id: 'c6',
       cat: 'caps',
-      title: 'Corduroy Cap',
+      title: 'QYX Corduroy Cap',
       kind: 'Wide-wale espresso cord',
       image: `${IMG_DIR}cap-6.webp`,
       price: 38,
@@ -175,7 +175,7 @@ export function buildProducts() {
     {
       id: 'b1',
       cat: 'bags',
-      title: 'Day Pack',
+      title: 'QYX Day Pack',
       kind: 'Black ballistic nylon',
       image: `${IMG_DIR}bag-4.webp`,
       price: 89,
@@ -189,7 +189,7 @@ export function buildProducts() {
     {
       id: 'b2',
       cat: 'bags',
-      title: 'Canvas Tote',
+      title: 'QYX Canvas Tote',
       kind: 'Heavyweight 18oz duck',
       image: `${IMG_DIR}bag-5.webp`,
       price: 54,
@@ -198,7 +198,7 @@ export function buildProducts() {
     {
       id: 'b3',
       cat: 'bags',
-      title: 'Forest Sling',
+      title: 'QYX Forest Sling',
       kind: 'Weatherproof ripstop',
       image: `${IMG_DIR}bag-6.webp`,
       price: 68,
@@ -207,7 +207,7 @@ export function buildProducts() {
     {
       id: 'b4',
       cat: 'bags',
-      title: 'Weekend Duffel',
+      title: 'QYX Weekend Duffel',
       kind: 'Full-grain leather trim',
       image: `${IMG_DIR}bag-7.webp`,
       price: 145,
@@ -219,7 +219,7 @@ export function buildProducts() {
     {
       id: 's1',
       cat: 'shoes',
-      title: 'Court Sneaker',
+      title: 'QYX Court Sneaker',
       kind: 'White leather / gum',
       image: `${IMG_DIR}shoe-1.webp`,
       price: 118,
@@ -229,7 +229,7 @@ export function buildProducts() {
     {
       id: 's2',
       cat: 'shoes',
-      title: 'Pulse Runner',
+      title: 'QYX Pulse Runner',
       kind: 'Mesh & suede overlay',
       image: `${IMG_DIR}shoe-2.webp`,
       price: 132,
@@ -238,7 +238,7 @@ export function buildProducts() {
     {
       id: 's3',
       cat: 'shoes',
-      title: 'Court High',
+      title: 'QYX Court High',
       kind: 'Tumbled calfskin',
       image: `${IMG_DIR}shoe-3.webp`,
       price: 145,
@@ -247,7 +247,7 @@ export function buildProducts() {
     {
       id: 's4',
       cat: 'shoes',
-      title: 'Retro Runner',
+      title: 'QYX Retro Runner',
       kind: 'Berry suede / gum sole',
       image: `${IMG_DIR}shoe-5.webp`,
       price: 128,
@@ -256,7 +256,7 @@ export function buildProducts() {
     {
       id: 's5',
       cat: 'shoes',
-      title: 'Bone Court',
+      title: 'QYX Bone Court',
       kind: 'Bone leather low-top',
       image: `${IMG_DIR}shoe-10.webp`,
       price: 118,
@@ -265,7 +265,7 @@ export function buildProducts() {
     {
       id: 's6',
       cat: 'shoes',
-      title: 'Penny Loafer',
+      title: 'QYX Penny Loafer',
       kind: 'Hand-sewn black leather',
       image: `${IMG_DIR}shoe-12.webp`,
       price: 168,
