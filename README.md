@@ -15,10 +15,11 @@ Open `http://localhost:8765`. No build step is required. An internet connection 
 ## Included
 
 - QYXstore masthead, favicon, metadata and illuminated 3D wall signage.
-- Charcoal feature wall and warm gold fixtures.
+- Charcoal feature wall, fluted oak wings, gold fixtures and illuminated shelf edges.
+- Double-tier clothing rails, expanded displays, stone bench and inlaid floor joints.
 - Original room navigation, product drawers, variants, galleries and shopping-bag animation.
 - Uploaded QYX collection: 107 SKU entries and 400 WebP images.
-- A complete category-filtered collection browser, plus 26 featured pieces in the 3D room.
+- A complete category-filtered collection browser, plus 44 featured pieces in the 3D room.
 - Original responsive styles, reduced-motion behavior and 2D fallback implementation.
 
 ## Demo only

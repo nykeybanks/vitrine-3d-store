@@ -59,10 +59,32 @@ test('all 400 uploaded images belong to the replacement catalog', () => {
 
 test('finite 3D displays cannot overflow their fixtures', () => {
   const products = buildProducts();
-  const limits = { clothing: 10, caps: 6, bags: 4, shoes: 6 };
+  const limits = { clothing: 16, caps: 12, bags: 8, shoes: 8 };
   for (const [category, limit] of Object.entries(limits)) {
     assert.equal(products.filter(p => p.cat === category && p.featured).length, limit);
   }
   assert.ok(products.every(p => p.image.startsWith('data:image/webp;base64,')));
   assert.ok(products.every(p => p.gallery.length >= 2));
+});
+
+test('expanded displays fit within the room without overlapping product slots', () => {
+  const products = buildProducts();
+  const layouts = {
+    clothing: { columns: 8, width: 0.64, height: 0.9, gap: 0.82, rowGap: 1.24, top: 2.42, start: -2.87, min: -3.5, max: 3.5 },
+    caps: { columns: 4, width: 0.42, height: 0.36, gap: 0.68, rowGap: 0.63, top: 2.48, start: -2.55, min: -2.925, max: -0.075 },
+    bags: { columns: 4, width: 0.4, height: 0.52, gap: 0.56, rowGap: 0.9, top: 2.37, start: 0.72, min: 0.45, max: 2.65 },
+    shoes: { columns: 4, width: 0.59, height: 0.3, gap: 0.73, rowGap: 0.85, top: 2.13, start: -2.05, min: -2.45, max: 0.55 }
+  };
+  for (const [category, layout] of Object.entries(layouts)) {
+    assert.ok(layout.gap > layout.width);
+    assert.ok(layout.rowGap > layout.height);
+    products.filter(p => p.cat === category && p.featured).forEach((product, index) => {
+      const horizontal = layout.start + (index % layout.columns) * layout.gap;
+      const vertical = layout.top - Math.floor(index / layout.columns) * layout.rowGap;
+      assert.ok(horizontal - layout.width / 2 >= layout.min, product.sku);
+      assert.ok(horizontal + layout.width / 2 <= layout.max, product.sku);
+      assert.ok(vertical - layout.height / 2 > 0, product.sku);
+      assert.ok(vertical + layout.height / 2 < 3.9, product.sku);
+    });
+  }
 });

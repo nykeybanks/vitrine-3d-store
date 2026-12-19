@@ -27,7 +27,7 @@ const PRODUCTS = [
       "./img/products/anorak-expedition-look/platinum-black/VIS-064/01-transparent.webp",
       "./img/products/anorak-expedition-look/platinum-black/VIS-064/02-studio.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-073",
@@ -44,7 +44,7 @@ const PRODUCTS = [
       "./img/products/anorak-trouser-set/champagne/VIS-073/01-transparent.webp",
       "./img/products/anorak-trouser-set/champagne/VIS-073/02-studio.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-007",
@@ -62,7 +62,7 @@ const PRODUCTS = [
       "./img/products/articulated-cargo/champagne-black/VIS-007/02-studio.webp",
       "./img/products/articulated-cargo/champagne-black/VIS-007/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-088",
@@ -240,7 +240,7 @@ const PRODUCTS = [
       "./img/products/belt-gloves-set/graphite/VIS-044/01-transparent.webp",
       "./img/products/belt-gloves-set/graphite/VIS-044/02-studio.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-038",
@@ -257,7 +257,7 @@ const PRODUCTS = [
       "./img/products/belt-gloves-set/obsidian-champagne/VIS-038/01-transparent.webp",
       "./img/products/belt-gloves-set/obsidian-champagne/VIS-038/02-studio.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-057",
@@ -308,7 +308,7 @@ const PRODUCTS = [
       "./img/products/cap-gloves-set/champagne-black/VIS-043/01-transparent.webp",
       "./img/products/cap-gloves-set/champagne-black/VIS-043/02-studio.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-046",
@@ -325,7 +325,7 @@ const PRODUCTS = [
       "./img/products/cap-gloves-set/obsidian/VIS-046/01-transparent.webp",
       "./img/products/cap-gloves-set/obsidian/VIS-046/02-studio.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-037",
@@ -342,7 +342,7 @@ const PRODUCTS = [
       "./img/products/cap-gloves-set/platinum-black/VIS-037/01-transparent.webp",
       "./img/products/cap-gloves-set/platinum-black/VIS-037/02-studio.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-089",
@@ -450,7 +450,7 @@ const PRODUCTS = [
       "./img/products/chelsea-boot/obsidian/VIS-025/02-studio.webp",
       "./img/products/chelsea-boot/obsidian/VIS-025/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-009",
@@ -522,7 +522,7 @@ const PRODUCTS = [
       "./img/products/compact-crossbody/champagne-black/VIS-034/02-studio.webp",
       "./img/products/compact-crossbody/champagne-black/VIS-034/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-020",
@@ -558,7 +558,7 @@ const PRODUCTS = [
       "./img/products/convertible-tote-pack/graphite/VIS-036/02-studio.webp",
       "./img/products/convertible-tote-pack/graphite/VIS-036/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-026",
@@ -594,7 +594,7 @@ const PRODUCTS = [
       "./img/products/crew-neck-sweatshirt/platinum/VIS-070/02-studio.webp",
       "./img/products/crew-neck-sweatshirt/platinum/VIS-070/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-016",
@@ -683,7 +683,7 @@ const PRODUCTS = [
       "./img/products/fingerless-gloves/graphite/VIS-042/02-studio.webp",
       "./img/products/fingerless-gloves/graphite/VIS-042/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-039",
@@ -931,7 +931,7 @@ const PRODUCTS = [
       "./img/products/lace-up-boot/platinum-black/VIS-022/02-studio.webp",
       "./img/products/lace-up-boot/platinum-black/VIS-022/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "crop-001",
@@ -1039,7 +1039,7 @@ const PRODUCTS = [
       "./img/products/messenger-bag/graphite/VIS-031/02-studio.webp",
       "./img/products/messenger-bag/graphite/VIS-031/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-081",
@@ -1322,7 +1322,7 @@ const PRODUCTS = [
       "./img/products/quarter-zip-knit/graphite/VIS-015/02-studio.webp",
       "./img/products/quarter-zip-knit/graphite/VIS-015/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-060",
@@ -1428,7 +1428,7 @@ const PRODUCTS = [
       "./img/products/short-sleeve-base-layer/obsidian/VIS-017/02-studio.webp",
       "./img/products/short-sleeve-base-layer/obsidian/VIS-017/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-076",
@@ -1518,7 +1518,7 @@ const PRODUCTS = [
       "./img/products/sling-bag/graphite/VIS-030/02-studio.webp",
       "./img/products/sling-bag/graphite/VIS-030/04-visible-detail.webp"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "vis-023",
