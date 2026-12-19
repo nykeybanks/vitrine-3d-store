@@ -93,10 +93,10 @@ function createLabelTexture(title, subtitle, darkBg = true) {
     g.textAlign = 'center';
     g.fillStyle = darkBg ? 'rgba(255, 255, 255, 0.92)' : 'rgba(17, 17, 17, 0.88)';
     g.font = '600 26px "Inter", sans-serif';
-    g.fillText(title, w / 2, 38);
+    g.fillText(title, w / 2, 38, w - 16);
     g.fillStyle = darkBg ? 'rgba(255, 255, 255, 0.55)' : 'rgba(17, 17, 17, 0.55)';
     g.font = '400 17px "Inter", sans-serif';
-    g.fillText(subtitle.toUpperCase(), w / 2, 70);
+    g.fillText(subtitle.toUpperCase(), w / 2, 70, w - 16);
   });
 }
 
@@ -716,7 +716,7 @@ class QYXStore {
       const label = new THREE.Mesh(
         new THREE.PlaneGeometry(0.64, 0.16),
         new THREE.MeshBasicMaterial({
-          map: createLabelTexture(item.title, `${item.kind} · ${formatMoney(item.price)}`, true),
+          map: createLabelTexture(item.title, `${item.color} · ${item.sku}`, true),
           transparent: true
         })
       );
