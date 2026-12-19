@@ -711,7 +711,7 @@ class QYXStore {
           transparent: true
         })
       );
-      label.position.set(0, -0.37, 0.01);
+      label.position.set(0, -0.45, 0.16);
       group.add(label);
 
       this.loadProductTexture(item.image, (tex) => {
