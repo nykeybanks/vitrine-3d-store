@@ -1,5 +1,6 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { buildProducts, CATEGORY_LABELS } from './data.js';
+import { changeBagQuantity, filterProducts, readStoreState, writeStoreState } from './store-state.js';
 
 const ROOM = { x: 4.6, z0: -4.6, z1: 4.2, h: 3.9 };
 const RAIL = { y: 2.02, z: -4.22, gap: 0.62 };
@@ -59,11 +60,11 @@ function createPlasterTexture(baseHex, strength = 1) {
   });
 }
 
-function createWoodTexture(baseHex) {
+function createBrushedMetalTexture(baseHex) {
   return makeCanvasTex(512, 128, (g, w, h) => {
     g.fillStyle = baseHex;
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(70, 42, 18, 0.14)';
+    g.strokeStyle = 'rgba(220, 224, 226, 0.08)';
     for (let y = 0; y < h; y += 3) {
       g.lineWidth = 1 + (y % 2);
       g.beginPath();
@@ -131,8 +132,19 @@ class QYXStore {
     this.catalogEl = root.querySelector('[data-catalog]');
     this.catalogCloseBtn = root.querySelector('[data-catalog-close]');
     this.catalogFilter = root.querySelector('[data-catalog-filter]');
+    this.catalogBrand = root.querySelector('[data-catalog-brand]');
+    this.catalogSearch = root.querySelector('[data-catalog-search]');
+    this.catalogReset = root.querySelector('[data-catalog-reset]');
+    this.catalogTitle = root.querySelector('#catalog-title');
     this.catalogGrid = root.querySelector('[data-catalog-grid]');
     this.catalogCount = root.querySelector('[data-catalog-count]');
+    this.savedEmpty = root.querySelector('[data-saved-empty]');
+    this.savedOpenBtns = Array.from(root.querySelectorAll('[data-saved-open]'));
+    this.savedCountEls = Array.from(root.querySelectorAll('[data-saved-count]'));
+    this.bagOpenBtns = Array.from(root.querySelectorAll('[data-bag-btn], [data-bag-open]'));
+    this.bagDialog = root.querySelector('[data-bag-dialog]');
+    this.bagItemsEl = root.querySelector('[data-bag-items]');
+    this.bagEmptyEl = root.querySelector('[data-bag-empty]');
     this.productImage = root.querySelector('[data-product-image]');
 
     this.panelEl = root.querySelector('[data-panel]');
@@ -154,6 +166,8 @@ class QYXStore {
     this.qtyPlusBtn = root.querySelector('[data-qty-plus]');
     this.qtyInput = root.querySelector('[data-qty-input]');
     this.addBtn = root.querySelector('[data-add]');
+    this.saveItemBtn = root.querySelector('[data-save-item]');
+    this.collectionBtns = Array.from(root.querySelectorAll('[data-collection]'));
     this.viewCartEl = root.querySelector('[data-view-cart]');
 
     this.zoomEl = root.querySelector('[data-zoom]');
@@ -181,9 +195,23 @@ class QYXStore {
     this.selectedSize = '';
     this.zoomImages = [];
     this.zoomIdx = 0;
-    this.cartCount = 0;
+    this.storage = null;
+    try { this.storage = window.localStorage; } catch { /* Storage may be disabled by the browser. */ }
+    const knownIds = new Set(this.items.map((item) => item.id));
+    this.storeState = readStoreState(this.storage || { getItem() { throw new Error('Storage unavailable'); } }, knownIds);
+    this.savedOnly = false;
+    this.cartCount = this.storeState.demoBag.reduce((sum, entry) => sum + entry.quantity, 0);
+    const initialParams = new URLSearchParams(window.location.search);
+    const initialCollection = initialParams.get('collection');
+    if (initialCollection === 'qyxwear') this.catalogBrand.value = 'wear';
+    if (initialCollection === 'qyxgear') this.catalogBrand.value = 'gear';
+    const initialCategory = initialParams.get('category');
+    if (initialCategory === 'footwear') this.catalogFilter.value = 'shoes';
+    else if (['clothing', 'caps', 'bags', 'shoes'].includes(initialCategory)) this.catalogFilter.value = initialCategory;
+    this.catalogSearch.value = initialParams.get('q') || '';
     this.pieces = [];
     this.pickMeshes = [];
+    this.pointerNDC = new THREE.Vector2(-10, -10);
     this.disposables = [];
     this.toastTimer = null;
     this.lastFocused = null;
@@ -192,6 +220,8 @@ class QYXStore {
     this.populateAccessibleAndFallback();
     this.wireEvents();
     this.renderCatalog();
+    this.savedCountEls.forEach((element) => { element.textContent = String(this.storeState.savedIds.length); });
+    this.bagCountEl.textContent = String(this.cartCount);
 
     // WebGL2 capability check -> graceful 2D grid fallback
     if (!this.hasWebGL2()) {
@@ -260,13 +290,12 @@ class QYXStore {
     const css = getComputedStyle(this.root);
     const getCol = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
 
-    const WALL_HEX = getCol('--vs-wall', '#e8e1d6');
-    const FEATURE_HEX = getCol('--vs-feature', '#26342d');
-    const FLOOR_HEX = getCol('--vs-floor', '#a89e91');
-    const WOOD_HEX = getCol('--vs-wood', '#bc9f7c');
-    const METAL_HEX = getCol('--vs-metal', '#b8955a');
-    const GLOW_HEX = getCol('--vs-glow', '#ffd49a');
-    const LOGO_HEX = getCol('--vs-logo-ink', '#efe5cf');
+    const WALL_HEX = getCol('--vs-wall', '#171819');
+    const FEATURE_HEX = getCol('--vs-feature', '#0a0a0a');
+    const FLOOR_HEX = getCol('--vs-floor', '#111213');
+    const GRAPHITE_HEX = getCol('--vs-wood', '#242628');
+    const METAL_HEX = getCol('--vs-metal', '#b0b0b0');
+    const LOGO_HEX = getCol('--vs-logo-ink', '#ececec');
 
     const isLightDevice =
       window.matchMedia('(max-width: 760px)').matches ||
@@ -301,20 +330,20 @@ class QYXStore {
     const wallTex = createPlasterTexture(WALL_HEX, 1);
     const featureTex = createPlasterTexture(FEATURE_HEX, 0.9);
     const floorTex = createPlasterTexture(FLOOR_HEX, 0.65);
-    const woodTex = createWoodTexture(WOOD_HEX);
+    const woodTex = createBrushedMetalTexture(GRAPHITE_HEX);
     const coneTex = createConeTexture();
     const logoTex = createWallSignTexture('QYXSTORE', LOGO_HEX);
 
     const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.88, metalness: 0.02 });
     const featureMat = new THREE.MeshStandardMaterial({ map: featureTex, roughness: 0.84, metalness: 0.05 });
     const floorMat = new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.45, metalness: 0.08 });
-    const ceilingMat = new THREE.MeshStandardMaterial({ color: '#d8d1c6', roughness: 0.95 });
-    const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.62, metalness: 0.04 });
-    const brassMat = new THREE.MeshStandardMaterial({ color: METAL_HEX, roughness: 0.28, metalness: 0.86 });
-    const darkNicheMat = new THREE.MeshStandardMaterial({ color: '#242b26', roughness: 0.82 });
+    const ceilingMat = new THREE.MeshStandardMaterial({ color: '#171819', roughness: 0.78, metalness: 0.18 });
+    const graphiteMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.48, metalness: 0.52 });
+    const platinumMat = new THREE.MeshStandardMaterial({ color: METAL_HEX, roughness: 0.28, metalness: 0.86 });
+    const darkNicheMat = new THREE.MeshStandardMaterial({ color: '#090a0b', roughness: 0.74, metalness: 0.12 });
     const coneMat = new THREE.MeshBasicMaterial({
       map: coneTex,
-      color: GLOW_HEX,
+      color: '#c0c0c0',
       transparent: true,
       opacity: 0.09,
       blending: THREE.AdditiveBlending,
@@ -377,11 +406,11 @@ class QYXStore {
     this.scene.add(logoPlane);
 
     // Warm Oak Floor Plinth & Brass Rail (Clothing Wall)
-    const plinth = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.14, 0.56), woodMat);
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.14, 0.56), graphiteMat);
     plinth.position.set(0, 0.07, ROOM.z0 + 0.34);
     this.scene.add(plinth);
 
-    const railRod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 7.0, 20), brassMat);
+    const railRod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 7.0, 20), platinumMat);
     railRod.rotation.z = Math.PI / 2;
     railRod.position.set(0, 2.96, RAIL.z);
     this.scene.add(railRod);
@@ -391,21 +420,21 @@ class QYXStore {
 
     // Rail End Brackets
     [-3.45, 3.45].forEach((bx) => {
-      const bracket = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.42, 12), brassMat);
+      const bracket = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.42, 12), platinumMat);
       bracket.rotation.x = Math.PI / 2;
       bracket.position.set(bx, 2.96, ROOM.z0 + 0.21);
       this.scene.add(bracket);
     });
 
     // Potted Olive Tree in Front-Left Corner
-    this.buildOliveTree(-3.95, ROOM.z0 + 0.72);
+    this.buildFoldedDisplay(-3.95, ROOM.z0 + 0.72);
 
     // Lighting + Volumetric Spotlight Cones
-    const hemi = new THREE.HemisphereLight('#fff6ea', '#706356', 1.15);
+    const hemi = new THREE.HemisphereLight('#d8dadd', '#151617', 1.05);
     this.scene.add(hemi);
 
     const addSpot = (x, y, z, tx, ty, tz, power, angle = 0.45, withCone = true) => {
-      const s = new THREE.SpotLight(GLOW_HEX, power, 10, angle, 0.85, 1.8);
+      const s = new THREE.SpotLight('#d8dadd', power, 10, angle, 0.85, 1.8);
       s.position.set(x, y, z);
       s.target.position.set(tx, ty, tz);
       this.scene.add(s, s.target);
@@ -427,62 +456,42 @@ class QYXStore {
     };
 
     addSpot(-2.2, H - 0.1, -2.5, -2.1, 1.5, ROOM.z0, 14, 0.44, true);
-    addSpot(0.1, H - 0.1, -2.5, 0.1, 1.5, ROOM.z0, 16, 0.44, true);
-    addSpot(2.3, H - 0.1, -2.5, 2.3, 1.5, ROOM.z0, 14, 0.44, true);
+    addSpot(0.1, H - 0.1, -2.5, 0.1, 1.5, ROOM.z0, 16, 0.44, false);
+    addSpot(2.3, H - 0.1, -2.5, 2.3, 1.5, ROOM.z0, 14, 0.44, false);
     addSpot(-2.6, H - 0.1, -0.4, -ROOM.x, 1.7, -0.4, 12, 0.5, false);
     addSpot(2.6, H - 0.1, -0.6, ROOM.x, 1.6, -0.6, 13, 0.5, false);
 
-    this.buildRoomDetails(woodMat, brassMat);
+    this.buildRoomDetails(graphiteMat, platinumMat);
 
     // Build All 4 Product Displays
-    this.buildClothingWall(woodMat, brassMat);
-    this.buildCapsWall(woodMat, brassMat);
-    this.buildBagsWall(woodMat);
-    this.buildShoesWall(darkNicheMat, brassMat);
+    this.buildClothingWall(graphiteMat, platinumMat);
+    this.buildCapsWall(graphiteMat, platinumMat);
+    this.buildBagsWall(graphiteMat);
+    this.buildShoesWall(darkNicheMat, platinumMat);
     this.buildPosters();
 
     this.resize();
     requestAnimationFrame(() => this.root.classList.add('is-ready'));
   }
 
-  buildOliveTree(x, z) {
+  buildFoldedDisplay(x, z) {
     const group = new THREE.Group();
     group.position.set(x, 0, z);
+    const graphite = new THREE.MeshStandardMaterial({ color: '#1a1b1c', roughness: 0.46, metalness: 0.68 });
+    const titanium = new THREE.MeshStandardMaterial({ color: '#55595b', roughness: 0.34, metalness: 0.82 });
+    const pedestal = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.16, 0.72), graphite);
+    pedestal.position.y = 0.08;
+    group.add(pedestal);
 
-    const pot = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.32, 0.24, 0.55, 24),
-      new THREE.MeshStandardMaterial({ color: '#e3dcd0', roughness: 0.9 })
-    );
-    pot.position.y = 0.275;
-    group.add(pot);
+    const rearPlane = new THREE.Mesh(new THREE.BoxGeometry(0.82, 2.15, 0.14), graphite);
+    rearPlane.position.set(-0.06, 1.23, -0.05);
+    rearPlane.rotation.z = -0.12;
+    group.add(rearPlane);
 
-    const trunk = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.032, 0.048, 1.35, 10),
-      new THREE.MeshStandardMaterial({ color: '#5c4430', roughness: 0.92 })
-    );
-    trunk.position.y = 1.15;
-    trunk.rotation.z = 0.06;
-    group.add(trunk);
-
-    const leafMat = new THREE.MeshStandardMaterial({
-      color: '#5c6e46',
-      roughness: 0.78,
-      side: THREE.DoubleSide
-    });
-    const leafGeo = new THREE.PlaneGeometry(0.11, 0.045);
-    let seed = 42;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-
-    for (let i = 0; i < 160; i += 1) {
-      const leaf = new THREE.Mesh(leafGeo, leafMat);
-      const a = rnd() * Math.PI * 2;
-      const r = 0.12 + rnd() * 0.45;
-      const y = 1.55 + (rnd() - 0.35) * 0.92;
-      leaf.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
-      leaf.rotation.set(rnd() * Math.PI, rnd() * Math.PI, rnd() * Math.PI);
-      group.add(leaf);
-    }
-
+    const foldedWing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.92, 0.12), titanium);
+    foldedWing.position.set(0.34, 1.18, -0.12);
+    foldedWing.rotation.set(0, -0.18, 0.34);
+    group.add(foldedWing);
     this.scene.add(group);
   }
 
@@ -522,11 +531,11 @@ class QYXStore {
     };
   }
 
-  buildRoomDetails(woodMat, brassMat) {
+  buildRoomDetails(graphiteMat, platinumMat) {
     // Reuse materials and emissive strips rather than adding costly shadow lights.
-    const glow = new THREE.MeshBasicMaterial({ color: '#ffe3ad' });
-    const stone = new THREE.MeshStandardMaterial({ color: '#cdc6b7', roughness: 0.8 });
-    const dark = new THREE.MeshStandardMaterial({ color: '#20282c', roughness: 0.7 });
+    const glow = new THREE.MeshBasicMaterial({ color: '#c0c0c0' });
+    const stone = new THREE.MeshStandardMaterial({ color: '#252729', roughness: 0.52, metalness: 0.56 });
+    const dark = new THREE.MeshStandardMaterial({ color: '#090a0b', roughness: 0.64, metalness: 0.16 });
     const box = (size, position, material) => {
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
       mesh.position.set(...position);
@@ -534,10 +543,10 @@ class QYXStore {
       this.scene.add(mesh);
       return mesh;
     };
-    // Fluted oak wings and warm architectural light lines frame the collection.
+    // Graphite fins and platinum edge lighting frame the collection.
     [-1, 1].forEach((side) => {
       for (let i = 0; i < 7; i += 1) {
-        box([0.045, 3.45, 0.08], [side * (3.58 + i * 0.12), 1.75, ROOM.z0 + 0.06], woodMat);
+        box([0.045, 3.45, 0.08], [side * (3.58 + i * 0.12), 1.75, ROOM.z0 + 0.06], graphiteMat);
       }
       box([0.025, 3.45, 0.025], [side * 3.45, 1.75, ROOM.z0 + 0.1], glow);
       box([0.06, 0.16, 8.65], [side * (ROOM.x - 0.04), 0.12, -0.2], dark);
@@ -546,7 +555,8 @@ class QYXStore {
     });
     box([6.9, 0.03, 0.04], [0, 3.08, ROOM.z0 + 0.12], glow);
     box([9.1, 0.16, 0.07], [0, 0.12, ROOM.z0 + 0.04], dark);
-    box([6.8, 0.04, 0.05], [0, 0.25, ROOM.z0 + 0.12], brassMat);
+    box([0.018, 0.62, 0.018], [0, 1.28, ROOM.z0 + 0.22], new THREE.MeshBasicMaterial({ color: '#e6c7a0' }));
+    box([6.8, 0.04, 0.05], [0, 0.25, ROOM.z0 + 0.12], platinumMat);
     [1.15, 2.05].forEach((y) => {
       box([0.035, 0.025, 2.2], [-ROOM.x + 0.37, y + 0.005, 1.55], glow);
     });
@@ -555,9 +565,9 @@ class QYXStore {
     });
     // A low gallery bench and rug leave the product sightlines unobstructed.
     box([1.65, 0.09, 0.58], [0.35, 0.49, -0.45], stone);
-    [-0.25, 0.95].forEach((x) => box([0.1, 0.44, 0.45], [x, 0.22, -0.45], brassMat));
+    [-0.25, 0.95].forEach((x) => box([0.1, 0.44, 0.45], [x, 0.22, -0.45], platinumMat));
     const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 2.05),
-      new THREE.MeshStandardMaterial({ color: '#8e8170', roughness: 1 }));
+      new THREE.MeshStandardMaterial({ color: '#111213', roughness: 0.86, metalness: 0.16 }));
     rug.rotation.x = -Math.PI / 2;
     rug.position.set(0.35, 0.006, -0.45);
     this.scene.add(rug);
@@ -565,7 +575,7 @@ class QYXStore {
     for (let z = -3; z <= 3; z += 1.5) box([9.1, 0.002, 0.009], [0, 0.003, z], stone);
   }
 
-  buildClothingWall(woodMat, brassMat) {
+  buildClothingWall(graphiteMat, platinumMat) {
     const indices = this.items
       .map((it, idx) => (it.cat === 'clothing' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
@@ -580,12 +590,12 @@ class QYXStore {
       const group = new THREE.Group();
       group.position.copy(basePos);
 
-      // Wooden hanger & brass hook
-      const hook = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.005, 8, 16, Math.PI * 1.4), brassMat);
+      // Graphite hanger and titanium hook.
+      const hook = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.005, 8, 16, Math.PI * 1.4), platinumMat);
       hook.position.set(0, 0.54, 0);
       group.add(hook);
 
-      const hangerL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.018, 0.015), woodMat);
+      const hangerL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.018, 0.015), graphiteMat);
       hangerL.position.set(-0.09, 0.48, 0);
       hangerL.rotation.z = 0.28;
       const hangerR = hangerL.clone();
@@ -615,13 +625,13 @@ class QYXStore {
     });
   }
 
-  buildCapsWall(woodMat, brassMat) {
+  buildCapsWall(graphiteMat, platinumMat) {
     const indices = this.items
       .map((it, idx) => (it.cat === 'caps' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
 
     // Pegboard panel on Left Wall (-X)
-    const board = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.25, 2.85), woodMat);
+    const board = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.25, 2.85), graphiteMat);
     board.position.set(-ROOM.x + 0.04, 1.72, -1.5);
     this.scene.add(board);
 
@@ -637,7 +647,7 @@ class QYXStore {
       group.position.copy(basePos);
       group.rotation.y = Math.PI / 2;
 
-      const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 12), brassMat);
+      const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 12), platinumMat);
       peg.rotation.x = Math.PI / 2;
       peg.position.set(0, -0.08, -0.06);
       group.add(peg);
@@ -671,14 +681,14 @@ class QYXStore {
     });
   }
 
-  buildBagsWall(woodMat) {
+  buildBagsWall(graphiteMat) {
     const indices = this.items
       .map((it, idx) => (it.cat === 'bags' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
 
-    // Floating oak shelves on Left Wall (rear-left section, z = 1.1..2.9)
+    // Floating graphite shelves on the rear-left wall.
     [1.15, 2.05].forEach((sy) => {
-      const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.04, 2.2), woodMat);
+      const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.04, 2.2), graphiteMat);
       shelf.position.set(-ROOM.x + 0.18, sy, 1.55);
       this.scene.add(shelf);
     });
@@ -724,7 +734,7 @@ class QYXStore {
     });
   }
 
-  buildShoesWall(darkNicheMat, brassMat) {
+  buildShoesWall(darkNicheMat, platinumMat) {
     const indices = this.items
       .map((it, idx) => (it.cat === 'shoes' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
@@ -736,7 +746,7 @@ class QYXStore {
 
     // Floating shelves inside shoe wall
     [1.1, 1.95].forEach((sy) => {
-      const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.025, 3.0), brassMat);
+      const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.025, 3.0), platinumMat);
       shelf.position.set(ROOM.x - 0.18, sy, -0.95);
       this.scene.add(shelf);
     });
@@ -938,27 +948,167 @@ class QYXStore {
      ======================================================================== */
 
   renderCatalog() {
-    const category = this.catalogFilter.value;
+    const visibleProducts = filterProducts(this.items, {
+      brand: this.catalogBrand.value,
+      category: this.catalogFilter.value,
+      query: this.catalogSearch.value,
+      savedOnly: this.savedOnly,
+      savedIds: this.storeState.savedIds
+    });
     this.catalogGrid.replaceChildren();
-    let count = 0;
-    this.items.forEach((item, index) => {
-      if (category !== 'all' && item.cat !== category) return;
-      count += 1;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'vs-card';
-      button.dataset.catalogPick = item.id;
-      button.innerHTML = `<span class="vs-card-pic"><img src="${item.thumbnail}" alt="" loading="lazy"></span>
-        <span class="vs-card-name">${item.title}</span>
-        <span class="vs-card-price">${item.color} · ${item.sku}</span>
-        <span class="vs-card-price">${formatMoney(item.price)}</span>`;
-      button.addEventListener('click', () => {
+    this.catalogTitle.textContent = this.savedOnly ? 'Saved collection' : 'QYX collection';
+    this.savedEmpty.hidden = !this.savedOnly || visibleProducts.length > 0;
+    const indexById = new Map(this.items.map((item, index) => [item.id, index]));
+
+    visibleProducts.forEach((item) => {
+      const index = indexById.get(item.id);
+      const card = document.createElement('article');
+      card.className = 'vs-card-wrap';
+      const select = document.createElement('button');
+      select.type = 'button';
+      select.className = 'vs-card';
+      select.dataset.catalogPick = item.id;
+      const picture = document.createElement('span');
+      picture.className = 'vs-card-pic';
+      const image = document.createElement('img');
+      image.src = item.thumbnail;
+      image.alt = '';
+      image.loading = 'lazy';
+      picture.appendChild(image);
+      const name = document.createElement('span');
+      name.className = 'vs-card-name';
+      name.textContent = item.title;
+      const collection = document.createElement('span');
+      collection.className = 'vs-card-price';
+      collection.textContent = `${item.cat === 'clothing' ? 'QYXwear' : 'QYXgear'} · ${item.color} · ${item.sku}`;
+      const price = document.createElement('span');
+      price.className = 'vs-card-price';
+      price.textContent = formatMoney(item.price);
+      select.append(picture, name, collection, price);
+      select.addEventListener('click', () => {
         this.catalogEl.close();
         this.openProduct(index, this.browseBtn);
       });
-      this.catalogGrid.appendChild(button);
+
+      const save = document.createElement('button');
+      save.type = 'button';
+      save.className = 'vs-card-save';
+      save.dataset.saveId = item.id;
+      const isSaved = this.storeState.savedIds.includes(item.id);
+      save.setAttribute('aria-pressed', String(isSaved));
+      save.textContent = isSaved ? 'Saved' : 'Save';
+      save.addEventListener('click', () => this.toggleSaved(item.id));
+      card.append(select, save);
+      this.catalogGrid.appendChild(card);
     });
-    this.catalogCount.textContent = `${count} pieces`;
+
+    this.catalogCount.textContent = `${visibleProducts.length} ${visibleProducts.length === 1 ? 'piece' : 'pieces'}`;
+    const url = new URL(window.location.href);
+    if (this.catalogBrand.value === 'wear') url.searchParams.set('collection', 'qyxwear');
+    else if (this.catalogBrand.value === 'gear') url.searchParams.set('collection', 'qyxgear');
+    else url.searchParams.delete('collection');
+    if (this.catalogFilter.value === 'all') url.searchParams.delete('category');
+    else url.searchParams.set('category', this.catalogFilter.value);
+    if (this.catalogSearch.value.trim()) url.searchParams.set('q', this.catalogSearch.value.trim());
+    else url.searchParams.delete('q');
+    window.history.replaceState(null, '', url);
+  }
+
+  persistStoreState() {
+    const saved = writeStoreState(this.storage, this.storeState);
+    this.savedCountEls.forEach((element) => { element.textContent = String(this.storeState.savedIds.length); });
+    this.cartCount = this.storeState.demoBag.reduce((sum, entry) => sum + entry.quantity, 0);
+    this.bagCountEl.textContent = String(this.cartCount);
+    if (!saved) this.showToast('Browser storage is unavailable; this demo state may not persist.');
+  }
+
+  toggleSaved(id) {
+    const exists = this.storeState.savedIds.includes(id);
+    this.storeState.savedIds = exists
+      ? this.storeState.savedIds.filter((savedId) => savedId !== id)
+      : [...this.storeState.savedIds, id];
+    this.persistStoreState();
+    if (this.st.open >= 0) this.syncSaveButton();
+    if (this.catalogEl.open) this.renderCatalog();
+    else this.savedOpenBtns.forEach((button) => button.setAttribute('aria-pressed', String(!exists)));
+  }
+
+  syncSaveButton() {
+    if (this.st.open < 0) return;
+    const isSaved = this.storeState.savedIds.includes(this.items[this.st.open].id);
+    this.saveItemBtn.setAttribute('aria-pressed', String(isSaved));
+    this.saveItemBtn.textContent = isSaved ? 'Saved to collection' : 'Save to collection';
+  }
+
+  openCollection(brand) {
+    this.savedOnly = false;
+    this.catalogBrand.value = brand;
+    this.catalogFilter.value = 'all';
+    this.catalogSearch.value = '';
+    this.renderCatalog();
+    if (!this.catalogEl.open) this.catalogEl.showModal();
+  }
+
+  openSavedCollection() {
+    this.savedOnly = true;
+    this.catalogBrand.value = 'all';
+    this.catalogFilter.value = 'all';
+    this.catalogSearch.value = '';
+    this.renderCatalog();
+    if (!this.catalogEl.open) this.catalogEl.showModal();
+  }
+
+  renderBag() {
+    this.bagItemsEl.replaceChildren();
+    this.bagEmptyEl.hidden = this.storeState.demoBag.length > 0;
+    this.storeState.demoBag.forEach(({ id, quantity }) => {
+      const item = this.items.find((product) => product.id === id);
+      if (!item) return;
+      const row = document.createElement('article');
+      row.className = 'vs-bag-row';
+      const image = document.createElement('img');
+      image.src = item.thumbnail;
+      image.alt = '';
+      const details = document.createElement('div');
+      const name = document.createElement('strong');
+      name.textContent = item.title;
+      const descriptor = document.createElement('p');
+      descriptor.textContent = `${item.sku} · ${formatMoney(item.price)}`;
+      details.append(name, descriptor);
+      const controls = document.createElement('div');
+      controls.className = 'vs-bag-controls';
+      const decrease = document.createElement('button');
+      decrease.type = 'button';
+      decrease.dataset.bagAction = 'decrease';
+      decrease.dataset.bagId = id;
+      decrease.setAttribute('aria-label', `Remove one ${item.title}`);
+      decrease.textContent = '−';
+      const count = document.createElement('span');
+      count.textContent = String(quantity);
+      const increase = document.createElement('button');
+      increase.type = 'button';
+      increase.dataset.bagAction = 'increase';
+      increase.dataset.bagId = id;
+      increase.setAttribute('aria-label', `Add one ${item.title}`);
+      increase.textContent = '+';
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.dataset.bagAction = 'remove';
+      remove.dataset.bagId = id;
+      remove.textContent = 'Remove';
+      controls.append(decrease, count, increase, remove);
+      row.append(image, details, controls);
+      this.bagItemsEl.appendChild(row);
+    });
+  }
+
+  changeBag(id, action) {
+    const delta = action === 'increase' ? 1 : -1;
+    this.storeState.demoBag = action === 'remove'
+      ? this.storeState.demoBag.filter((entry) => entry.id !== id)
+      : changeBagQuantity(this.storeState.demoBag, id, delta);
+    this.persistStoreState();
+    this.renderBag();
   }
 
   go(mode) {
@@ -1103,6 +1253,7 @@ class QYXStore {
     }
 
     this.renderVariantControls(index);
+    this.syncSaveButton();
   }
 
   renderVariantControls(index) {
@@ -1175,7 +1326,7 @@ class QYXStore {
 
     const isSoldOut = this.selectedSize && outSizes.includes(this.selectedSize);
     this.addBtn.disabled = Boolean(isSoldOut);
-    this.addBtn.textContent = isSoldOut ? 'Sold out' : 'Add to Cart';
+    this.addBtn.textContent = isSoldOut ? 'Unavailable' : 'Add to demo bag';
   }
 
   openZoom(k) {
@@ -1200,10 +1351,10 @@ class QYXStore {
     await new Promise((r) => setTimeout(r, 200));
     this.addBtn.classList.remove('is-busy');
 
-    this.cartCount += qty;
-    this.bagCountEl.textContent = String(this.cartCount);
+    this.storeState.demoBag = changeBagQuantity(this.storeState.demoBag, item.id, qty);
+    this.persistStoreState();
     this.addBtn.classList.add('is-done');
-    this.addBtn.textContent = 'Added to Cart ✓';
+    this.addBtn.textContent = 'Added to demo bag';
     this.viewCartEl.classList.add('is-on');
 
     this.flyToCart(item.swatches ? item.swatches[this.selectedSwatch].image : item.image);
@@ -1212,7 +1363,7 @@ class QYXStore {
     setTimeout(() => {
       if (this.st.open >= 0) {
         this.addBtn.classList.remove('is-done');
-        this.addBtn.textContent = 'Add to Cart';
+        this.addBtn.textContent = 'Add to demo bag';
       }
     }, 1800);
   }
@@ -1274,8 +1425,37 @@ class QYXStore {
     });
     this.catalogCloseBtn.addEventListener('click', () => this.catalogEl.close());
     this.catalogFilter.addEventListener('change', () => this.renderCatalog());
+    this.catalogBrand.addEventListener('change', () => this.renderCatalog());
+    this.catalogSearch.addEventListener('input', () => this.renderCatalog());
+    this.catalogReset.addEventListener('click', () => {
+      this.savedOnly = false;
+      this.catalogBrand.value = 'all';
+      this.catalogFilter.value = 'all';
+      this.catalogSearch.value = '';
+      this.renderCatalog();
+      this.catalogSearch.focus();
+    });
+    this.savedOpenBtns.forEach((button) => button.addEventListener('click', () => this.openSavedCollection()));
+    this.bagOpenBtns.forEach((button) => button.addEventListener('click', () => {
+      this.renderBag();
+      if (!this.bagDialog.open) this.bagDialog.showModal();
+    }));
+    this.bagDialog.querySelector('[data-bag-close]').addEventListener('click', () => this.bagDialog.close());
+    this.bagItemsEl.addEventListener('click', (event) => {
+      const control = event.target.closest('[data-bag-action]');
+      if (control) this.changeBag(control.dataset.bagId, control.dataset.bagAction);
+    });
+    this.collectionBtns.forEach((button) => button.addEventListener('click', () => this.openCollection(button.dataset.collection)));
     this.menuBtns.forEach((btn) => {
       btn.addEventListener('click', () => this.go(btn.dataset.go));
+    });
+    this.saveItemBtn.addEventListener('click', () => {
+      if (this.st.open >= 0) this.toggleSaved(this.items[this.st.open].id);
+    });
+    this.viewCartEl.addEventListener('click', (event) => {
+      event.preventDefault();
+      this.renderBag();
+      this.bagDialog.showModal();
     });
 
     this.prevBtn.addEventListener('click', () => this.stepProduct(-1));
@@ -1288,12 +1468,6 @@ class QYXStore {
     });
     this.qtyPlusBtn.addEventListener('click', () => {
       this.qtyInput.value = String(clamp((parseInt(this.qtyInput.value, 10) || 1) + 1, 1, 99));
-    });
-
-    this.bagBtn.addEventListener('click', () => {
-      this.showToast(
-        this.cartCount > 0 ? `You have ${this.cartCount} item(s) in your bag` : 'Your bag is currently empty'
-      );
     });
 
     // Lightbox controls
