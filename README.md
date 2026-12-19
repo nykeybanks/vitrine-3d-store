@@ -17,19 +17,20 @@ Open `http://localhost:8765`. No build step is required. An internet connection 
 - QYXstore masthead, favicon, metadata and illuminated 3D wall signage.
 - Charcoal feature wall and warm gold fixtures.
 - Original room navigation, product drawers, variants, galleries and shopping-bag animation.
-- Original sample products and images, with QYX-prefixed product names.
+- Uploaded QYX collection: 107 SKU entries and 400 WebP images.
+- A complete category-filtered collection browser, plus 26 featured pieces in the 3D room.
 - Original responsive styles, reduced-motion behavior and 2D fallback implementation.
 
 ## Demo only
 
-Products, prices, materials, stock and purchase options are sample data, not a verified QYX catalog. The shopping bag is an in-memory counter, resets on reload, and does not store orders. There is no checkout, payment processing, inventory service or backend. Replace the sample catalog in `data.js` and images in `img/` before a commercial launch.
+Product and color names and SKU references come from the uploaded folder names. Prices, sizes, stock and materials were not supplied: prices display as "Price on request", with no fabricated size or stock options. The shopping bag is an in-memory counter, resets on reload, and does not store orders. There is no checkout, payment processing, inventory service or backend. Complete commercial metadata in `data.js` before a commercial launch. Uploaded images are byte-preserving WebP data URLs in `media.js` (keyed by their original archive paths); transparent cutouts are used in the room, thumbnails in the collection browser, and studio/detail images in each product gallery.
 
 ## Checks
 
 With Node.js 20 or newer:
 
 ```sh
-node --test tests/brand.test.mjs
+node --test brand.test.mjs
 node --check --input-type=module < app.js
 node --check --input-type=module < data.js
 node --check --input-type=module < textures.js

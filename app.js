@@ -1,5 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { buildProducts, CATEGORY_LABELS, IMG_DIR } from './data.js';
+import { buildProducts, CATEGORY_LABELS } from './data.js';
 
 const ROOM = { x: 4.6, z0: -4.6, z1: 4.2, h: 3.9 };
 const RAIL = { y: 2.02, z: -4.22, gap: 0.62 };
@@ -7,7 +7,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const damp = (k, dt) => 1 - Math.exp(-k * dt);
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const formatMoney = (n) => `$${Number(n).toFixed(2)}`;
+const formatMoney = (n) => n == null ? 'Price on request' : `$${Number(n).toFixed(2)}`;
 
 /* ==========================================================================
    Procedural Canvas Textures (Plaster, Concrete, Oak, Wall Logo, Cones)
@@ -127,6 +127,13 @@ class QYXStore {
     this.menuBtns = Array.from(root.querySelectorAll('[data-go]'));
     this.listEl = root.querySelector('[data-list]');
     this.flatEl = root.querySelector('[data-flat]');
+    this.browseBtn = root.querySelector('[data-browse]');
+    this.catalogEl = root.querySelector('[data-catalog]');
+    this.catalogCloseBtn = root.querySelector('[data-catalog-close]');
+    this.catalogFilter = root.querySelector('[data-catalog-filter]');
+    this.catalogGrid = root.querySelector('[data-catalog-grid]');
+    this.catalogCount = root.querySelector('[data-catalog-count]');
+    this.productImage = root.querySelector('[data-product-image]');
 
     this.panelEl = root.querySelector('[data-panel]');
     this.grabEl = root.querySelector('[data-grab]');
@@ -183,6 +190,8 @@ class QYXStore {
     this.swappedPiece = null;
 
     this.populateAccessibleAndFallback();
+    this.wireEvents();
+    this.renderCatalog();
 
     // WebGL2 capability check -> graceful 2D grid fallback
     if (!this.hasWebGL2()) {
@@ -192,7 +201,6 @@ class QYXStore {
 
     try {
       this.buildScene();
-      this.wireEvents();
       this.startLoop();
     } catch (err) {
       console.warn('[QYXstore] Falling back to 2D grid:', err);
@@ -227,7 +235,11 @@ class QYXStore {
       // Fallback 2D grid card
       const a = document.createElement('a');
       a.className = 'vs-card';
-      a.href = '#demo';
+      a.href = '#product';
+      a.addEventListener('click', (event) => {
+        event.preventDefault();
+        this.openProduct(index, a);
+      });
       a.innerHTML = `
         <span class="vs-card-pic"><img src="${item.image}" alt="${item.title}" loading="lazy"></span>
         <span class="vs-card-name">${item.title}</span>
@@ -507,7 +519,7 @@ class QYXStore {
 
   buildClothingWall(woodMat, brassMat) {
     const indices = this.items
-      .map((it, idx) => (it.cat === 'clothing' ? idx : -1))
+      .map((it, idx) => (it.cat === 'clothing' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
 
     const totalW = (indices.length - 1) * RAIL.gap;
@@ -556,7 +568,7 @@ class QYXStore {
 
   buildCapsWall(woodMat, brassMat) {
     const indices = this.items
-      .map((it, idx) => (it.cat === 'caps' ? idx : -1))
+      .map((it, idx) => (it.cat === 'caps' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
 
     // Pegboard panel on Left Wall (-X)
@@ -612,7 +624,7 @@ class QYXStore {
 
   buildBagsWall(woodMat) {
     const indices = this.items
-      .map((it, idx) => (it.cat === 'bags' ? idx : -1))
+      .map((it, idx) => (it.cat === 'bags' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
 
     // Floating oak shelves on Left Wall (rear-left section, z = 1.1..2.9)
@@ -665,7 +677,7 @@ class QYXStore {
 
   buildShoesWall(darkNicheMat, brassMat) {
     const indices = this.items
-      .map((it, idx) => (it.cat === 'shoes' ? idx : -1))
+      .map((it, idx) => (it.cat === 'shoes' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
 
     // Dark recessed showcase panel on Right Wall (+X)
@@ -723,8 +735,8 @@ class QYXStore {
 
   buildPosters() {
     const posterConfigs = [
-      { url: `${IMG_DIR}poster-1.webp`, pos: [ROOM.x - 0.04, 1.85, 2.05], rotY: -Math.PI / 2 },
-      { url: `${IMG_DIR}poster-2.webp`, pos: [0, 1.85, ROOM.z1 - 0.04], rotY: Math.PI }
+      { url: this.items.find((item) => item.sku === 'VIS-061').gallery[1], pos: [ROOM.x - 0.04, 1.85, 2.05], rotY: -Math.PI / 2 },
+      { url: this.items.find((item) => item.sku === 'VIS-065').gallery[1], pos: [0, 1.85, ROOM.z1 - 0.04], rotY: Math.PI }
     ];
 
     posterConfigs.forEach((cfg) => {
@@ -876,6 +888,30 @@ class QYXStore {
      Navigation, Product Panel, Swatch Swap, Lightbox & Fly-to-Cart
      ======================================================================== */
 
+  renderCatalog() {
+    const category = this.catalogFilter.value;
+    this.catalogGrid.replaceChildren();
+    let count = 0;
+    this.items.forEach((item, index) => {
+      if (category !== 'all' && item.cat !== category) return;
+      count += 1;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'vs-card';
+      button.dataset.catalogPick = item.id;
+      button.innerHTML = `<span class="vs-card-pic"><img src="${item.thumbnail}" alt="" loading="lazy"></span>
+        <span class="vs-card-name">${item.title}</span>
+        <span class="vs-card-price">${item.color} · ${item.sku}</span>
+        <span class="vs-card-price">${formatMoney(item.price)}</span>`;
+      button.addEventListener('click', () => {
+        this.catalogEl.close();
+        this.openProduct(index, this.browseBtn);
+      });
+      this.catalogGrid.appendChild(button);
+    });
+    this.catalogCount.textContent = `${count} pieces`;
+  }
+
   go(mode) {
     if (this.st.open >= 0) this.closePanel();
     this.st.mode = mode;
@@ -982,6 +1018,8 @@ class QYXStore {
     this.pCatEl.textContent = CATEGORY_LABELS[item.cat] || item.cat;
     this.pNameEl.textContent = item.title;
     this.pKindEl.textContent = item.kind;
+    this.productImage.src = item.image;
+    this.productImage.alt = `${item.title} — ${item.color}`;
 
     this.selectedSwatch = 0;
     this.selectedSize = (item.sizes || []).find((s) => !(item.outSizes || []).includes(s)) || '';
@@ -1181,6 +1219,12 @@ class QYXStore {
      ======================================================================== */
 
   wireEvents() {
+    this.browseBtn.addEventListener('click', () => {
+      this.closePanel();
+      this.catalogEl.showModal();
+    });
+    this.catalogCloseBtn.addEventListener('click', () => this.catalogEl.close());
+    this.catalogFilter.addEventListener('change', () => this.renderCatalog());
     this.menuBtns.forEach((btn) => {
       btn.addEventListener('click', () => this.go(btn.dataset.go));
     });
@@ -1238,6 +1282,7 @@ class QYXStore {
     };
 
     const raycastHit = () => {
+      if (!this.raycaster || this.catalogEl.open || this.root.classList.contains('is-flat')) return -1;
       this.raycaster.setFromCamera(this.pointerNDC, this.camera);
       const hits = this.raycaster.intersectObjects(this.pickMeshes, false);
       return hits.length ? hits[0].object.userData.itemIndex : -1;
@@ -1317,6 +1362,7 @@ class QYXStore {
 
     // Keyboard shortcuts
     window.addEventListener('keydown', (e) => {
+      if (this.catalogEl.open) return;
       if (e.key === 'Escape') {
         if (!this.zoomEl.hidden) this.closeZoom();
         else if (this.st.open >= 0) this.closePanel();
@@ -1330,7 +1376,7 @@ class QYXStore {
     });
 
     // Resize & WebGL context loss guard
-    const ro = new ResizeObserver(() => this.resize());
+    const ro = new ResizeObserver(() => { if (this.renderer) this.resize(); });
     ro.observe(this.root);
 
     this.canvas.addEventListener('webglcontextlost', (e) => {
