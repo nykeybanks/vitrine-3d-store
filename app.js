@@ -1,5 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-import { buildProducts, CATEGORY_LABELS, IMG_DIR } from './data.js';
+import { buildProducts, CATEGORY_LABELS } from './data.js';
 
 const ROOM = { x: 4.6, z0: -4.6, z1: 4.2, h: 3.9 };
 const RAIL = { y: 2.02, z: -4.22, gap: 0.62 };
@@ -7,7 +7,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const damp = (k, dt) => 1 - Math.exp(-k * dt);
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const formatMoney = (n) => `$${Number(n).toFixed(2)}`;
+const formatMoney = (n) => n == null ? 'Price on request' : `$${Number(n).toFixed(2)}`;
 
 /* ==========================================================================
    Procedural Canvas Textures (Plaster, Concrete, Oak, Wall Logo, Cones)
@@ -77,7 +77,7 @@ function createWoodTexture(baseHex) {
 function createWallSignTexture(text, inkHex) {
   return makeCanvasTex(1024, 256, (g, w, h) => {
     g.clearRect(0, 0, w, h);
-    g.font = 'italic 900 132px "Archivo", sans-serif';
+    g.font = 'italic 900 112px "Archivo", sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.shadowColor = 'rgba(255, 212, 154, 0.55)';
@@ -93,10 +93,10 @@ function createLabelTexture(title, subtitle, darkBg = true) {
     g.textAlign = 'center';
     g.fillStyle = darkBg ? 'rgba(255, 255, 255, 0.92)' : 'rgba(17, 17, 17, 0.88)';
     g.font = '600 26px "Inter", sans-serif';
-    g.fillText(title, w / 2, 38);
+    g.fillText(title, w / 2, 38, w - 16);
     g.fillStyle = darkBg ? 'rgba(255, 255, 255, 0.55)' : 'rgba(17, 17, 17, 0.55)';
     g.font = '400 17px "Inter", sans-serif';
-    g.fillText(subtitle.toUpperCase(), w / 2, 70);
+    g.fillText(subtitle.toUpperCase(), w / 2, 70, w - 16);
   });
 }
 
@@ -127,6 +127,13 @@ class QYXStore {
     this.menuBtns = Array.from(root.querySelectorAll('[data-go]'));
     this.listEl = root.querySelector('[data-list]');
     this.flatEl = root.querySelector('[data-flat]');
+    this.browseBtn = root.querySelector('[data-browse]');
+    this.catalogEl = root.querySelector('[data-catalog]');
+    this.catalogCloseBtn = root.querySelector('[data-catalog-close]');
+    this.catalogFilter = root.querySelector('[data-catalog-filter]');
+    this.catalogGrid = root.querySelector('[data-catalog-grid]');
+    this.catalogCount = root.querySelector('[data-catalog-count]');
+    this.productImage = root.querySelector('[data-product-image]');
 
     this.panelEl = root.querySelector('[data-panel]');
     this.grabEl = root.querySelector('[data-grab]');
@@ -183,6 +190,8 @@ class QYXStore {
     this.swappedPiece = null;
 
     this.populateAccessibleAndFallback();
+    this.wireEvents();
+    this.renderCatalog();
 
     // WebGL2 capability check -> graceful 2D grid fallback
     if (!this.hasWebGL2()) {
@@ -192,7 +201,6 @@ class QYXStore {
 
     try {
       this.buildScene();
-      this.wireEvents();
       this.startLoop();
     } catch (err) {
       console.warn('[QYXstore] Falling back to 2D grid:', err);
@@ -227,7 +235,11 @@ class QYXStore {
       // Fallback 2D grid card
       const a = document.createElement('a');
       a.className = 'vs-card';
-      a.href = '#demo';
+      a.href = '#product';
+      a.addEventListener('click', (event) => {
+        event.preventDefault();
+        this.openProduct(index, a);
+      });
       a.innerHTML = `
         <span class="vs-card-pic"><img src="${item.image}" alt="${item.title}" loading="lazy"></span>
         <span class="vs-card-name">${item.title}</span>
@@ -358,10 +370,10 @@ class QYXStore {
 
     // Illuminated QYXSTORE Wall Logo
     const logoPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.8, 0.7),
+      new THREE.PlaneGeometry(3.2, 0.65),
       new THREE.MeshBasicMaterial({ map: logoTex, transparent: true })
     );
-    logoPlane.position.set(-1.35, 3.05, ROOM.z0 + 0.02);
+    logoPlane.position.set(0, 3.43, ROOM.z0 + 0.08);
     this.scene.add(logoPlane);
 
     // Warm Oak Floor Plinth & Brass Rail (Clothing Wall)
@@ -371,14 +383,17 @@ class QYXStore {
 
     const railRod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 7.0, 20), brassMat);
     railRod.rotation.z = Math.PI / 2;
-    railRod.position.set(0, RAIL.y, RAIL.z);
+    railRod.position.set(0, 2.96, RAIL.z);
     this.scene.add(railRod);
+    const lowerRail = railRod.clone();
+    lowerRail.position.y = 1.72;
+    this.scene.add(lowerRail);
 
     // Rail End Brackets
     [-3.45, 3.45].forEach((bx) => {
       const bracket = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.42, 12), brassMat);
       bracket.rotation.x = Math.PI / 2;
-      bracket.position.set(bx, RAIL.y, ROOM.z0 + 0.21);
+      bracket.position.set(bx, 2.96, ROOM.z0 + 0.21);
       this.scene.add(bracket);
     });
 
@@ -416,6 +431,8 @@ class QYXStore {
     addSpot(2.3, H - 0.1, -2.5, 2.3, 1.5, ROOM.z0, 14, 0.44, true);
     addSpot(-2.6, H - 0.1, -0.4, -ROOM.x, 1.7, -0.4, 12, 0.5, false);
     addSpot(2.6, H - 0.1, -0.6, ROOM.x, 1.6, -0.6, 13, 0.5, false);
+
+    this.buildRoomDetails(woodMat, brassMat);
 
     // Build All 4 Product Displays
     this.buildClothingWall(woodMat, brassMat);
@@ -505,16 +522,60 @@ class QYXStore {
     };
   }
 
+  buildRoomDetails(woodMat, brassMat) {
+    // Reuse materials and emissive strips rather than adding costly shadow lights.
+    const glow = new THREE.MeshBasicMaterial({ color: '#ffe3ad' });
+    const stone = new THREE.MeshStandardMaterial({ color: '#cdc6b7', roughness: 0.8 });
+    const dark = new THREE.MeshStandardMaterial({ color: '#20282c', roughness: 0.7 });
+    const box = (size, position, material) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
+      mesh.position.set(...position);
+      mesh.receiveShadow = true;
+      this.scene.add(mesh);
+      return mesh;
+    };
+    // Fluted oak wings and warm architectural light lines frame the collection.
+    [-1, 1].forEach((side) => {
+      for (let i = 0; i < 7; i += 1) {
+        box([0.045, 3.45, 0.08], [side * (3.58 + i * 0.12), 1.75, ROOM.z0 + 0.06], woodMat);
+      }
+      box([0.025, 3.45, 0.025], [side * 3.45, 1.75, ROOM.z0 + 0.1], glow);
+      box([0.06, 0.16, 8.65], [side * (ROOM.x - 0.04), 0.12, -0.2], dark);
+      box([0.025, 0.025, 8.5], [side * (ROOM.x - 0.08), 0.23, -0.2], glow);
+      box([0.035, 0.035, 7.3], [side * 3.35, ROOM.h - 0.07, -0.2], glow);
+    });
+    box([6.9, 0.03, 0.04], [0, 3.08, ROOM.z0 + 0.12], glow);
+    box([9.1, 0.16, 0.07], [0, 0.12, ROOM.z0 + 0.04], dark);
+    box([6.8, 0.04, 0.05], [0, 0.25, ROOM.z0 + 0.12], brassMat);
+    [1.15, 2.05].forEach((y) => {
+      box([0.035, 0.025, 2.2], [-ROOM.x + 0.37, y + 0.005, 1.55], glow);
+    });
+    [1.1, 1.95].forEach((y) => {
+      box([0.025, 0.025, 3.0], [ROOM.x - 0.35, y + 0.015, -0.95], glow);
+    });
+    // A low gallery bench and rug leave the product sightlines unobstructed.
+    box([1.65, 0.09, 0.58], [0.35, 0.49, -0.45], stone);
+    [-0.25, 0.95].forEach((x) => box([0.1, 0.44, 0.45], [x, 0.22, -0.45], brassMat));
+    const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 2.05),
+      new THREE.MeshStandardMaterial({ color: '#8e8170', roughness: 1 }));
+    rug.rotation.x = -Math.PI / 2;
+    rug.position.set(0.35, 0.006, -0.45);
+    this.scene.add(rug);
+    for (let x = -3; x <= 3; x += 1.5) box([0.009, 0.002, 8.6], [x, 0.003, -0.2], stone);
+    for (let z = -3; z <= 3; z += 1.5) box([9.1, 0.002, 0.009], [0, 0.003, z], stone);
+  }
+
   buildClothingWall(woodMat, brassMat) {
     const indices = this.items
-      .map((it, idx) => (it.cat === 'clothing' ? idx : -1))
+      .map((it, idx) => (it.cat === 'clothing' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
 
-    const totalW = (indices.length - 1) * RAIL.gap;
+    const totalW = 7 * 0.82;
     indices.forEach((itemIdx, posIdx) => {
       const item = this.items[itemIdx];
-      const x = -totalW / 2 + posIdx * RAIL.gap;
-      const basePos = new THREE.Vector3(x, RAIL.y - 0.56, RAIL.z + 0.04);
+      const x = -totalW / 2 + (posIdx % 8) * 0.82;
+      const row = Math.floor(posIdx / 8);
+      const basePos = new THREE.Vector3(x, 2.42 - row * 1.24, RAIL.z + 0.04);
 
       const group = new THREE.Group();
       group.position.copy(basePos);
@@ -540,7 +601,7 @@ class QYXStore {
         metalness: 0.02,
         side: THREE.DoubleSide
       });
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.94), mat);
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.64, 0.9), mat);
       mesh.position.set(0, -0.02, 0.01);
       group.add(mesh);
 
@@ -556,20 +617,20 @@ class QYXStore {
 
   buildCapsWall(woodMat, brassMat) {
     const indices = this.items
-      .map((it, idx) => (it.cat === 'caps' ? idx : -1))
+      .map((it, idx) => (it.cat === 'caps' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
 
     // Pegboard panel on Left Wall (-X)
-    const board = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.55, 2.55), woodMat);
+    const board = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.25, 2.85), woodMat);
     board.position.set(-ROOM.x + 0.04, 1.72, -1.5);
     this.scene.add(board);
 
     indices.forEach((itemIdx, k) => {
       const item = this.items[itemIdx];
-      const col = k % 3;
-      const row = Math.floor(k / 3);
-      const z = -2.25 + col * 0.75;
-      const y = 2.02 - row * 0.62;
+      const col = k % 4;
+      const row = Math.floor(k / 4);
+      const z = -2.55 + col * 0.68;
+      const y = 2.48 - row * 0.63;
       const basePos = new THREE.Vector3(-ROOM.x + 0.14, y, z);
 
       const group = new THREE.Group();
@@ -612,7 +673,7 @@ class QYXStore {
 
   buildBagsWall(woodMat) {
     const indices = this.items
-      .map((it, idx) => (it.cat === 'bags' ? idx : -1))
+      .map((it, idx) => (it.cat === 'bags' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
 
     // Floating oak shelves on Left Wall (rear-left section, z = 1.1..2.9)
@@ -624,9 +685,9 @@ class QYXStore {
 
     indices.forEach((itemIdx, k) => {
       const item = this.items[itemIdx];
-      const col = k % 2;
-      const row = Math.floor(k / 2);
-      const z = 1.0 + col * 1.1;
+      const col = k % 4;
+      const row = Math.floor(k / 4);
+      const z = 0.72 + col * 0.56;
       const y = (row === 0 ? 2.05 : 1.15) + 0.32;
       const basePos = new THREE.Vector3(-ROOM.x + 0.24, y, z);
 
@@ -640,17 +701,17 @@ class QYXStore {
         roughness: 0.72,
         side: THREE.DoubleSide
       });
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.56), mat);
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.52), mat);
       group.add(mesh);
 
       const label = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.56, 0.14),
+        new THREE.PlaneGeometry(0.5, 0.12),
         new THREE.MeshBasicMaterial({
           map: createLabelTexture(item.title, formatMoney(item.price), false),
           transparent: true
         })
       );
-      label.position.set(0, -0.37, 0.01);
+      label.position.set(0, -0.45, 0.16);
       group.add(label);
 
       this.loadProductTexture(item.image, (tex) => {
@@ -665,7 +726,7 @@ class QYXStore {
 
   buildShoesWall(darkNicheMat, brassMat) {
     const indices = this.items
-      .map((it, idx) => (it.cat === 'shoes' ? idx : -1))
+      .map((it, idx) => (it.cat === 'shoes' && it.featured ? idx : -1))
       .filter((i) => i >= 0);
 
     // Dark recessed showcase panel on Right Wall (+X)
@@ -682,9 +743,9 @@ class QYXStore {
 
     indices.forEach((itemIdx, k) => {
       const item = this.items[itemIdx];
-      const col = k % 3;
-      const row = Math.floor(k / 3);
-      const z = -1.95 + col * 1.0;
+      const col = k % 4;
+      const row = Math.floor(k / 4);
+      const z = -2.05 + col * 0.73;
       const y = (row === 0 ? 1.95 : 1.1) + 0.18;
       const basePos = new THREE.Vector3(ROOM.x - 0.24, y, z);
 
@@ -698,13 +759,13 @@ class QYXStore {
         roughness: 0.65,
         side: THREE.DoubleSide
       });
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.3), mat);
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.59, 0.3), mat);
       group.add(mesh);
 
       const label = new THREE.Mesh(
         new THREE.PlaneGeometry(0.64, 0.16),
         new THREE.MeshBasicMaterial({
-          map: createLabelTexture(item.title, `${item.kind} · ${formatMoney(item.price)}`, true),
+          map: createLabelTexture(item.title, `${item.color} · ${item.sku}`, true),
           transparent: true
         })
       );
@@ -723,8 +784,8 @@ class QYXStore {
 
   buildPosters() {
     const posterConfigs = [
-      { url: `${IMG_DIR}poster-1.webp`, pos: [ROOM.x - 0.04, 1.85, 2.05], rotY: -Math.PI / 2 },
-      { url: `${IMG_DIR}poster-2.webp`, pos: [0, 1.85, ROOM.z1 - 0.04], rotY: Math.PI }
+      { url: this.items.find((item) => item.sku === 'VIS-061').gallery[1], pos: [ROOM.x - 0.04, 1.85, 2.05], rotY: -Math.PI / 2 },
+      { url: this.items.find((item) => item.sku === 'VIS-065').gallery[1], pos: [0, 1.85, ROOM.z1 - 0.04], rotY: Math.PI }
     ];
 
     posterConfigs.forEach((cfg) => {
@@ -780,8 +841,8 @@ class QYXStore {
     switch (st.mode) {
       case 'clothing':
         return {
-          pos: new THREE.Vector3(st.pan, 1.52, -1.55),
-          look: new THREE.Vector3(st.pan, 1.48, ROOM.z0)
+          pos: new THREE.Vector3(st.pan, 1.9, -0.9),
+          look: new THREE.Vector3(st.pan, 1.95, ROOM.z0)
         };
       case 'caps':
         return {
@@ -875,6 +936,30 @@ class QYXStore {
   /* ========================================================================
      Navigation, Product Panel, Swatch Swap, Lightbox & Fly-to-Cart
      ======================================================================== */
+
+  renderCatalog() {
+    const category = this.catalogFilter.value;
+    this.catalogGrid.replaceChildren();
+    let count = 0;
+    this.items.forEach((item, index) => {
+      if (category !== 'all' && item.cat !== category) return;
+      count += 1;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'vs-card';
+      button.dataset.catalogPick = item.id;
+      button.innerHTML = `<span class="vs-card-pic"><img src="${item.thumbnail}" alt="" loading="lazy"></span>
+        <span class="vs-card-name">${item.title}</span>
+        <span class="vs-card-price">${item.color} · ${item.sku}</span>
+        <span class="vs-card-price">${formatMoney(item.price)}</span>`;
+      button.addEventListener('click', () => {
+        this.catalogEl.close();
+        this.openProduct(index, this.browseBtn);
+      });
+      this.catalogGrid.appendChild(button);
+    });
+    this.catalogCount.textContent = `${count} pieces`;
+  }
 
   go(mode) {
     if (this.st.open >= 0) this.closePanel();
@@ -982,6 +1067,8 @@ class QYXStore {
     this.pCatEl.textContent = CATEGORY_LABELS[item.cat] || item.cat;
     this.pNameEl.textContent = item.title;
     this.pKindEl.textContent = item.kind;
+    this.productImage.src = item.image;
+    this.productImage.alt = `${item.title} — ${item.color}`;
 
     this.selectedSwatch = 0;
     this.selectedSize = (item.sizes || []).find((s) => !(item.outSizes || []).includes(s)) || '';
@@ -1181,6 +1268,12 @@ class QYXStore {
      ======================================================================== */
 
   wireEvents() {
+    this.browseBtn.addEventListener('click', () => {
+      this.closePanel();
+      this.catalogEl.showModal();
+    });
+    this.catalogCloseBtn.addEventListener('click', () => this.catalogEl.close());
+    this.catalogFilter.addEventListener('change', () => this.renderCatalog());
     this.menuBtns.forEach((btn) => {
       btn.addEventListener('click', () => this.go(btn.dataset.go));
     });
@@ -1238,6 +1331,7 @@ class QYXStore {
     };
 
     const raycastHit = () => {
+      if (!this.raycaster || this.catalogEl.open || this.root.classList.contains('is-flat')) return -1;
       this.raycaster.setFromCamera(this.pointerNDC, this.camera);
       const hits = this.raycaster.intersectObjects(this.pickMeshes, false);
       return hits.length ? hits[0].object.userData.itemIndex : -1;
@@ -1317,6 +1411,7 @@ class QYXStore {
 
     // Keyboard shortcuts
     window.addEventListener('keydown', (e) => {
+      if (this.catalogEl.open) return;
       if (e.key === 'Escape') {
         if (!this.zoomEl.hidden) this.closeZoom();
         else if (this.st.open >= 0) this.closePanel();
@@ -1330,7 +1425,7 @@ class QYXStore {
     });
 
     // Resize & WebGL context loss guard
-    const ro = new ResizeObserver(() => this.resize());
+    const ro = new ResizeObserver(() => { if (this.renderer) this.resize(); });
     ro.observe(this.root);
 
     this.canvas.addEventListener('webglcontextlost', (e) => {
