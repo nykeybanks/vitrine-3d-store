@@ -1146,3 +1146,6 @@ body {
   .vs-catalog-head button { flex-shrink: 0; }
   .vs-product-image { height: 180px; }
 }
+@media (max-width: 760px) {
+  .vs .vs-menu button { padding: 10px 8px; font-size: 11px; }
+}
