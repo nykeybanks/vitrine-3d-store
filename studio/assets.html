@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Artwork studio status — QYXstore</title>
+  <meta name="description" content="Prepared environment-art batch status for the QYXstore demo boutique.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="vs-studio-page">
+  <main class="vs-studio-main">
+    <a class="vs-studio-back" href="/">← Back to QYXstore</a>
+    <header class="vs-studio-heading">
+      <img src="/public/brand/header-qyx-lockup-transparent.png" alt="QYX QuantumYield" width="118" height="47">
+      <div>      <p class="vs-eyebrow">Studio access controls · Not configured</p><h1>Generation studio</h1></div>
+    </header>
+    <section class="vs-studio-status" aria-labelledby="studio-status-heading">
+      <p class="vs-status-chip">PREPARED · NOT SUBMITTED</p>
+      <h2 id="studio-status-heading">Paid generation is disabled</h2>
+      <p>The connected fal integration is available to this project, but this storefront has no owner authentication or durable job/budget storage. The generation endpoint therefore rejects every submission. No fal jobs have been sent, no output has been generated, and no spending approval is on file.</p>
+      <ul>
+        <li>Model proposal: <code>fal-ai/nano-banana-pro/edit</code></li>
+        <li>Prepared batch: 10 environment-only plates at 1K draft, web search off</li>
+        <li>Price estimate in the handoff: $0.15 per standard image; recheck before any authorization</li>
+        <li>Batch authorization: absent</li>
+        <li>Current fallback environment: procedural CSS-folded graphite, not fal-generated artwork</li>
+      </ul>
+      <button type="button" disabled aria-disabled="true">Generation unavailable</button>
+      <div class="vs-studio-source-links" aria-label="Handoff source files">
+        <a href="/data/handoff/fal-batch-01.json" download>Download prepared fal manifest</a>
+        <a href="/data/handoff/product-assets.json" download>Download product asset map</a>
+        <a href="/data/handoff/media-manifest.csv" download>Download media mapping</a>
+        <a href="/data/handoff/SOURCE-MANIFEST.json" download>Download source checksums</a>
+      </div>
+    </section>
+    <section class="vs-studio-jobs" aria-labelledby="studio-jobs-heading">
+      <div class="vs-studio-section-title"><div><p class="vs-eyebrow">Environment artwork</p><h2 id="studio-jobs-heading">Ten proposed scenes</h2></div><span>All pending review</span></div>
+      <div class="vs-studio-job-grid" data-jobs aria-live="polite"><p>Loading the checked-in dry-run manifest…</p></div>
+    </section>
+    <p class="vs-studio-footnote">The attached concept previews were generated outside fal.ai and are composition references only. Product imagery and official brand artwork remain native assets, separate from any future environmental plates.</p>
+  </main>
+  <script type="module">
+    const jobGrid = document.querySelector('[data-jobs]');
+    try {
+      const response = await fetch('../data/handoff/fal-batch-01.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Manifest unavailable');
+      const manifest = await response.json();
+      jobGrid.replaceChildren(...manifest.jobs.map((job) => {
+        const article = document.createElement('article');
+        article.className = 'vs-studio-job';
+        const title = document.createElement('h3');
+        title.textContent = job.id;
+        const reference = document.createElement('p');
+        reference.textContent = job.referenceImage;
+        const aspect = document.createElement('span');
+        aspect.textContent = `${job.inputTemplate.aspect_ratio} · ${job.inputTemplate.resolution}`;
+        const status = document.createElement('strong');
+        status.textContent = 'PENDING · NOT SUBMITTED';
+        article.append(title, reference, aspect, status);
+        return article;
+      }));
+    } catch {
+      jobGrid.textContent = 'The dry-run manifest is unavailable. No jobs were submitted.';
+    }
+  </script>
+</body>
+</html>
