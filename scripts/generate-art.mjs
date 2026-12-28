@@ -1,6 +1,11 @@
 // Run only through an explicitly approved build-command override, never on page visits.
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 if (!process.argv.includes('--approved-two-images')) throw new Error('Explicit two-image approval required.');
+const existing = JSON.parse(await readFile('art-manifest.json', 'utf8'));
+if (existing.provider === 'fal.ai' && existing.images?.wide && existing.images?.portrait) {
+  console.log('QYX artwork already generated; no paid requests submitted.');
+  process.exit(0);
+}
 if (!process.env.FAL_KEY) throw new Error('Server-side fal credential is not configured.');
 const shared = 'Photorealistic luxury fashion boutique architectural background only. Monochrome canyon of enormous folded brushed graphite and blackened stainless steel panels, platinum edge reflections, fine subtle champagne architectural lighting. Dark empty center and empty low geometric stone display podiums. Precise premium retail interior, editorial architectural photography. No products, no people, no letters, no text, no logos, no interface. Not a rocky landscape. No wood, no neon.';
 const images = {};
