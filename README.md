@@ -53,3 +53,7 @@ The responsive storefront has QYXstore, QYXwear and QYXgear scenes inspired by t
 Generation was a one-time, explicitly approved preview-build override. Normal Git builds do not run `scripts/generate-art.mjs`. The script requires the `--approved-two-images` flag and server-only `FAL_KEY`, skips all paid calls when a complete generated manifest exists, and never retries inference automatically. The public `/api/studio/generations` endpoint remains disabled. Never add the key to frontend code or commit environment files.
 
 Run all checks with `node --test *.test.mjs`.
+
+## Product image quality
+
+The supplied catalog contains 196×196 transparent cutouts, 168×168 thumbnails and 420×420 studio photos; these are not HD originals. The editorial storefront, collection cards and product details now prefer the byte-preserving 420px studio photos. Editorial photographs are bounded to 210 CSS pixels to avoid enlarging them on 2× displays; 3D cutouts and all gallery views are preserved. Images have intrinsic dimensions and below-the-fold editorial photos load lazily. For genuinely HD product viewing, supply higher-resolution original photography; no fabricated detail or upscaled “HD” claims are introduced.

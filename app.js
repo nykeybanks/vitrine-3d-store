@@ -1,3 +1,4 @@
+import { displayImage, displayGallery } from './product-media.js';
 import { initStorefront } from './storefront.js';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { buildProducts, CATEGORY_LABELS } from './data.js';
@@ -976,9 +977,12 @@ class QYXStore {
       const picture = document.createElement('span');
       picture.className = 'vs-card-pic';
       const image = document.createElement('img');
-      image.src = item.thumbnail;
+      image.src = displayImage(item);
       image.alt = '';
       image.loading = 'lazy';
+      image.decoding = 'async';
+      image.width = 420;
+      image.height = 420;
       picture.appendChild(image);
       const name = document.createElement('span');
       name.className = 'vs-card-name';
@@ -1226,7 +1230,7 @@ class QYXStore {
     this.pCatEl.textContent = CATEGORY_LABELS[item.cat] || item.cat;
     this.pNameEl.textContent = item.title;
     this.pKindEl.textContent = item.kind;
-    this.productImage.src = item.image;
+    this.productImage.src = displayImage(item);
     this.productImage.alt = `${item.title} — ${item.color}`;
 
     this.selectedSwatch = 0;
@@ -1236,7 +1240,7 @@ class QYXStore {
     this.viewCartEl.classList.remove('is-on');
 
     // Gallery thumbnails
-    const gallery = item.gallery || [item.image];
+    const gallery = displayGallery(item);
     this.zoomImages = gallery;
     this.galEl.innerHTML = '';
     if (gallery.length > 1) {
