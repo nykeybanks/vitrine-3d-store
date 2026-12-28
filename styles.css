@@ -1651,7 +1651,7 @@ body {
 .editorial-cta { min-height: 48px; padding: 0 20px; border: 1px solid #e0d4bd; border-radius: 3px; background: #e0d4bd; color: #141617 !important; font: 600 13px var(--vs-sans); cursor: pointer; display: inline-flex; align-items: center; justify-content: space-between; gap: 30px; transition: background .2s; }
 .editorial-cta:hover { background: #f3e9d6; }
 .editorial-room-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; border: 0; padding: 0; background: transparent; color: #cacbc9; cursor: pointer; font: 400 12px var(--vs-sans); }
-.editorial-room-link > span { font-size: 22px; color: #e0d4bd; }
+.editorial-room-link > svg:first-child { width: 20px; height: 20px; color: #e0d4bd; }
 .editorial-room-link svg { width: 15px; }
 .editorial-composition { display: flex; align-items: center; justify-content: center; gap: 18px; position: relative; padding-bottom: 32px; min-width: 0; }
 .editorial-product { border: 0; padding: 0; background: transparent; color: #e9e8e2; text-align: left; cursor: pointer; min-width: 0; display: block; transition: transform .25s; }
@@ -1696,7 +1696,8 @@ body {
 .vs .vs-menu { z-index: 14; width: 100%; max-width: none; border-radius: 0; border: none; border-top: 1px solid #ffffff20; bottom: 0; left: 0; right: 0; transform: none; min-height: 68px; justify-content: center; gap: 22px; background: #111213f5; }
 .vs .vs-menu button[data-saved-open], .vs .vs-menu button[data-bag-open] { display: inline-flex; align-items: center; justify-content: center; }
 .vs .vs-menu button[data-go="caps"], .vs .vs-menu button[data-go="bags"] { display: none; }
-.vs .vs-panel { z-index: 18; top: 88px; }
+.vs .vs-panel { z-index: 18; top: 88px; bottom: auto; max-height: calc(100svh - 180px); overflow-y: auto; transform: translateX(24px); }
+.vs.is-product .vs-panel { transform: none; }
 .vs.is-flat.is-editorial { height: 100svh; overflow: hidden; padding: 0; }
 .vs.is-flat.is-editorial .vs-flat { display: none; }
 .vs.is-flat > .editorial-home { display: block !important; }

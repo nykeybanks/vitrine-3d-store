@@ -35,7 +35,7 @@ export function initStorefront(store) {
     store.closePanel();
     home.innerHTML = `
       <section class="editorial-hero" aria-labelledby="editorial-title">
-        <div class="editorial-heading"><p class="editorial-eyebrow">${content.eyebrow}</p><h1>${content.title}</h1><h2 id="editorial-title">${content.subtitle}</h2><p class="editorial-description">${content.description}</p><div class="editorial-actions"><button type="button" class="editorial-cta" data-editorial-action="${content.target}">${content.action}${arrow}</button><button type="button" class="editorial-room-link" data-editorial-action="room"><span aria-hidden="true">◇</span> Enter the 3D boutique ${arrow}</button></div></div>
+        <div class="editorial-heading"><p class="editorial-eyebrow">${content.eyebrow}</p><h1>${content.title}</h1><h2 id="editorial-title">${content.subtitle}</h2><p class="editorial-description">${content.description}</p><div class="editorial-actions"><button type="button" class="editorial-cta" data-editorial-action="${content.target}">${content.action}${arrow}</button><button type="button" class="editorial-room-link" data-editorial-action="room"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm0 10 9-5M12 13 3 8m9 5v8"/></svg> Enter the 3D boutique ${arrow}</button></div></div>
         <div class="editorial-composition">${content.skus.map((sku, index) => image(sku, index)).join('')}<span class="editorial-stage-label">THE MONOCHROME STUDY / 01</span></div>
         <span class="editorial-edition">MONOCHROME CANYON — EST. 2026</span>
         <span class="editorial-scroll" aria-hidden="true">EXPLORE BELOW ↓</span>
