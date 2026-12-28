@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QYXstore — Explore the 3D Boutique</title>
-  <meta name="description" content="Step inside QYXstore. Explore clothing, caps, bags and shoes in an interactive 3D boutique. Demo collection — no payments or orders.">
+  <meta name="description" content="Explore QYXwear apparel and QYXgear bags, footwear and accessories in a Monochrome Canyon 3D boutique. Demo collection — no orders or payments processed.">
 
   <!-- OpenGraph & Twitter -->
   <meta property="og:title" content="QYXstore — Explore the 3D Boutique">
-  <meta property="og:description" content="Look around a warmly lit 3D boutique room, inspect pieces up close, swap colors live in 3D, and add to bag.">
+  <meta property="og:description" content="Explore QYXwear apparel and QYXgear accessories in a graphite 3D boutique. Demo collection — no payments or orders.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QYXstore — Explore the 3D Boutique">
-  <meta name="twitter:description" content="Walk-in 3D virtual boutique built with Three.js, CSS glassmorphism, and GSAP.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c2429'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-style='italic' font-weight='900' font-size='18' text-anchor='middle' fill='%23efe5cf'%3EQ%3C/text%3E%3C/svg%3E">
+  <meta name="twitter:description" content="A Monochrome Canyon QYXstore concept featuring the original 107-piece demo catalogue. No payments or orders.">
+  <link rel="icon" type="image/png" href="/public/brand/q-emblem-white.png">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:ital,wght@1,800;1,900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -26,7 +26,7 @@
       "@context": "https://schema.org",
       "@type": "Store",
       "name": "QYXstore",
-      "description": "Interactive 3D walk-in boutique store built with Three.js and GSAP."
+      "description": "Monochrome Canyon QYXstore concept for QYXwear and QYXgear. No payments or orders are processed."
     }
   </script>
 
@@ -55,9 +55,18 @@
 
       <!-- Top Center Brand Masthead -->
       <header class="vs-mast">
-        <b>QYXstore</b>
-        <span>Explore beyond ordinary</span>
+        <img class="vs-brand-source" src="/public/brand/header-qyx-lockup-transparent.png" alt="QYX QuantumYield" width="118" height="47">
+        <div class="vs-mast-copy"><b>QYXstore</b><span>Monochrome Canyon · Edition 10</span></div>
       </header>
+
+      <div class="vs-entry-actions" aria-label="Explore collections">
+        <button type="button" data-collection="wear">Explore QYXwear</button>
+        <button type="button" data-collection="gear">Explore QYXgear</button>
+      </div>
+      <div class="vs-top-actions">
+        <button type="button" class="vs-saved-open" data-saved-open>Saved <span data-saved-count>0</span></button>
+        <a class="vs-studio-link" href="/studio/assets.html">Artwork studio</a>
+      </div>
 
       <button type="button" class="vs-browse" data-browse>Browse collection · 107</button>
       <dialog class="vs-catalog" aria-labelledby="catalog-title" data-catalog>
@@ -65,26 +74,48 @@
           <div><h2 id="catalog-title">QYX collection</h2><p>107 pieces · Prices, sizes and availability to be confirmed.</p></div>
           <button type="button" aria-label="Close collection" data-catalog-close>Close ×</button>
         </div>
-        <label class="vs-catalog-filter">Category
-          <select data-catalog-filter>
-            <option value="all">All pieces</option>
-            <option value="clothing">Clothing</option>
-            <option value="caps">Accessories</option>
-            <option value="bags">Bags</option>
-            <option value="shoes">Shoes</option>
-          </select>
-        </label>
+        <div class="vs-catalog-controls">
+          <label class="vs-search-label">Search pieces
+            <input type="search" placeholder="Search name, family or color" autocomplete="off" data-catalog-search>
+          </label>
+          <label class="vs-catalog-filter">Collection
+            <select data-catalog-brand>
+              <option value="all">All collections</option>
+              <option value="wear">QYXwear · Apparel</option>
+              <option value="gear">QYXgear · Gear</option>
+            </select>
+          </label>
+          <label class="vs-catalog-filter">Category
+            <select data-catalog-filter>
+              <option value="all">All pieces</option>
+              <option value="clothing">Apparel</option>
+              <option value="caps">Accessories</option>
+              <option value="bags">Bags</option>
+              <option value="shoes">Footwear</option>
+            </select>
+          </label>
+          <button type="button" class="vs-reset-filters" data-catalog-reset>Clear filters</button>
+        </div>
+        <p class="vs-saved-empty" data-saved-empty hidden>No saved pieces yet. Save items from the collection or product details.</p>
         <p role="status" data-catalog-count></p>
         <div class="vs-catalog-grid" data-catalog-grid></div>
       </dialog>
 
       <!-- Top-Right Bag Indicator (Fly-to-Cart Target) -->
-      <button type="button" class="vs-bag-btn" aria-label="Shopping bag" data-bag-btn>
+      <button type="button" class="vs-bag-btn" aria-label="Open demo bag" data-bag-btn>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path d="M6 7h12l1 13H5L6 7zM9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
         </svg>
         <span class="vs-bag-count" data-bag-count>0</span>
       </button>
+      <dialog class="vs-bag-dialog" aria-labelledby="bag-title" data-bag-dialog>
+        <div class="vs-catalog-head">
+          <div><p class="vs-eyebrow">QYXstore · Demo</p><h2 id="bag-title">Your bag</h2><p>No orders or payments are processed.</p></div>
+          <button type="button" aria-label="Close demo bag" data-bag-close>Close ×</button>
+        </div>
+        <div class="vs-bag-items" data-bag-items></div>
+        <p class="vs-bag-empty" data-bag-empty>Your demo bag is empty.</p>
+      </dialog>
 
       <!-- Floating Hover Caption Pill -->
       <p class="vs-caption" aria-hidden="true" data-caption></p>
@@ -94,11 +125,13 @@
 
       <!-- Bottom Floating Glass Section Menu -->
       <nav class="vs-menu" aria-label="Store sections" data-menu>
-        <button type="button" data-go="store" aria-current="true">Store</button>
-        <button type="button" data-go="clothing">Clothing</button>
+        <button type="button" data-go="store" aria-current="true">Home</button>
+        <button type="button" data-go="clothing">QYXwear</button>
         <button type="button" data-go="caps">Accessories</button>
         <button type="button" data-go="bags">Bags</button>
-        <button type="button" data-go="shoes">Shoes</button>
+        <button type="button" data-go="shoes">QYXgear</button>
+        <button type="button" data-saved-open>Saved</button>
+        <button type="button" data-bag-open>Bag</button>
       </nav>
 
       <!-- Keyboard-Accessible Product List (Visually hidden until focused) -->
@@ -108,7 +141,7 @@
       <div class="vs-flat" data-flat></div>
 
       <!-- Frosted Glass Product Panel (Desktop Drawer / Mobile Pull-Down Sheet) -->
-      <aside class="vs-panel" aria-label="Product details" aria-hidden="true" inert data-panel>
+      <aside class="vs-panel" role="dialog" aria-labelledby="product-title" aria-modal="false" aria-hidden="true" inert data-panel>
         <div class="vs-grab" aria-hidden="true" data-grab></div>
 
         <div class="vs-top">
@@ -134,7 +167,7 @@
 
         <div class="vs-pi">
           <p class="vs-cat" data-p-cat></p>
-          <h2 class="vs-name" tabindex="-1" data-p-name></h2>
+          <h2 class="vs-name" id="product-title" tabindex="-1" data-p-name></h2>
           <p class="vs-price" data-p-price></p>
           <p class="vs-colour" data-p-kind></p>
           <a class="vs-more" href="#demo" data-p-more>Full details →</a>
@@ -165,10 +198,10 @@
             </div>
           </div>
 
-          <button type="button" class="vs-add" data-add>Add to Cart</button>
+          <button type="button" class="vs-add" data-add>Add to demo bag</button>
         </div>
-
-        <a class="vs-view" href="#demo" data-view-cart>View cart →</a>
+        <button type="button" class="vs-save-item" data-save-item aria-pressed="false">Save to collection</button>
+        <a class="vs-view" href="#demo" data-view-cart>View demo bag →</a>
       </aside>
 
       <!-- Full-Screen Photo Lightbox -->
@@ -198,7 +231,7 @@
   </main>
 
   <footer class="demo-bar">
-    <p>QYXstore · Demo collection. Explore the room, discover your next essential. No payments or orders are processed.</p>
+    <p>Demo collection · No orders or payments processed.</p>
   </footer>
 
   <!-- GSAP 3 CDN -->
