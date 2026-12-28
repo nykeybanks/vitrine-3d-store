@@ -8,7 +8,7 @@ export function initStorefront(store) {
     const item = product(sku);
     return `<button type="button" class="editorial-product ${className}" data-editorial-product="${item.id}" aria-label="View ${item.title}"><img src="${item.image}" alt="${item.title}" draggable="false"></button>`;
   };
-  const arrow = '<span aria-hidden="true">↗</span>';
+  const arrow = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 5 7 7-7 7"/></svg>';
   const scenes = {
     store: {
       title: 'QYXstore', subtitle: 'The boutique, reimagined.', eyebrow: 'QUANTUMYIELD / COLLECTION 01',
