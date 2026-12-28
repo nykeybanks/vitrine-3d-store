@@ -1,0 +1,10 @@
+{
+  "provider": "fal.ai",
+  "model": "fal-ai/flux/schnell",
+  "generatedAt": "2026-12-28T03:23:13Z",
+  "purpose": "Two environment-only architectural backgrounds; original products and branding are rendered separately.",
+  "images": {
+    "wide": "https://v3b.fal.media/files/b/0ab82f03/tkCwAmfxnEDsB3uept8Ey.jpg",
+    "portrait": "https://v3b.fal.media/files/b/0ab82f03/DBKQ1nDkjxY2ow_3o2S9G.jpg"
+  }
+}

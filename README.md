@@ -42,3 +42,14 @@ These checks cover branding, DOM hooks, catalog structure and local image paths,
 ## Source and rights
 
 See `SOURCE-NOTICE.md`. No license file was present in the inspected upstream revision. Public source availability does not itself grant commercial redistribution rights. Confirm permission for the source and bundled imagery with the original author before publishing. No new license is granted for upstream material by this adaptation.
+
+
+## Editorial storefront and fal artwork
+
+The responsive storefront has QYXstore, QYXwear and QYXgear scenes inspired by the supplied graphite/platinum references. Product compositions, logos, category controls and text are native UI layers; the 44-piece interactive room remains available through “Enter the 3D boutique”.
+
+`art-manifest.json` records two environment-only backgrounds generated using fal.ai FLUX Schnell on 2026-12-28. These are served from the returned fal media URLs; if unavailable, the UI uses procedural graphite gradients. Retain generated images on durable first-party storage for long-term archival. No generated products or logos replace the supplied catalog.
+
+Generation was a one-time, explicitly approved preview-build override. Normal Git builds do not run `scripts/generate-art.mjs`. The script requires the `--approved-two-images` flag and server-only `FAL_KEY`, skips all paid calls when a complete generated manifest exists, and never retries inference automatically. The public `/api/studio/generations` endpoint remains disabled. Never add the key to frontend code or commit environment files.
+
+Run all checks with `node --test *.test.mjs`.
