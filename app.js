@@ -224,12 +224,15 @@ class QYXStore {
     this.savedCountEls.forEach((element) => { element.textContent = String(this.storeState.savedIds.length); });
     this.bagCountEl.textContent = String(this.cartCount);
 
-    // WebGL2 capability check -> graceful 2D grid fallback
+    // Keep the editorial landing lightweight; initialize WebGL only on room entry.
+  }
+
+  ensureRoom() {
+    if (this.renderer || this.root.classList.contains('is-flat')) return;
     if (!this.hasWebGL2()) {
       this.root.classList.add('is-flat');
       return;
     }
-
     try {
       this.buildScene();
       this.startLoop();
@@ -890,6 +893,7 @@ class QYXStore {
 
     const tick = (now) => {
       this.rafId = requestAnimationFrame(tick);
+      if (this.root.classList.contains('is-editorial')) { lastTime = now; return; }
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
@@ -1113,6 +1117,7 @@ class QYXStore {
   }
 
   go(mode) {
+    this.ensureRoom();
     this.root.classList.remove('is-editorial');
     if (this.st.open >= 0) this.closePanel();
     this.st.mode = mode;
@@ -1131,6 +1136,7 @@ class QYXStore {
   }
 
   openProduct(index, triggerEl = null) {
+    this.ensureRoom();
     this.root.classList.remove('is-editorial');
     const item = this.items[index];
     if (!item) return;
