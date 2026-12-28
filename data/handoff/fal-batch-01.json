@@ -1,0 +1,233 @@
+{
+  "batchId": "QYXstore-Canyon-B01",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "provider": "fal.ai",
+  "proposedEndpoint": "fal-ai/nano-banana-pro/edit",
+  "authorization": null,
+  "pricingVerifiedOn": "2026-12-19",
+  "indicativeStandardUSDPerImage": 0.15,
+  "indicativeStandardBatchUSD": 1.5,
+  "pricingMustBeRechecked": true,
+  "pilotFirst": true,
+  "noAutomaticRetries": true,
+  "outputType": "environment-only plates; native original assets and React UI composed separately",
+  "sharedPrompt": "Premium Monochrome Canyon architectural environment plate. Broad folded brushed graphite, obsidian negative space, platinum reflections, one subtle champagne light cue. Realistic lighting. Remove all UI, text, icons, logos, merchandise and people from references. Preserve composition and empty product display zones. No wood, blue, violet, neon, ornamental gold, literal rocky landscape or crumpled foil. Source products and exact brands will be native layers.",
+  "jobs": [
+    {
+      "id": "B01-01",
+      "referenceImage": "references/01-canyon-flagship.png",
+      "referenceRole": "composition only; remove all interface and merchandise from generated plate",
+      "sourceAssetIdsForNativeUI": [
+        "VIS-001",
+        "VIS-003",
+        "VIS-027"
+      ],
+      "inputTemplate": {
+        "prompt": "Wide symmetrical entrance with central angular metal portal, empty apparel display wall left and empty stepped gear island right; open center for headline.",
+        "image_urls": [],
+        "num_images": 1,
+        "aspect_ratio": "16:9",
+        "output_format": "png",
+        "resolution": "1K",
+        "enable_web_search": false
+      },
+      "imageURLsStatus": "UNRESOLVED: upload authorized references; never pass these local paths to fal",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "reviewStatus": "PENDING"
+    },
+    {
+      "id": "B01-02",
+      "referenceImage": "references/02-qyxwear-gallery.png",
+      "referenceRole": "composition only; remove all interface and merchandise from generated plate",
+      "sourceAssetIdsForNativeUI": [
+        "VIS-001",
+        "VIS-004",
+        "VIS-006"
+      ],
+      "inputTemplate": {
+        "prompt": "Oblique gallery with five empty hanging display zones, one empty foreground mannequin plinth and large dark heading zone.",
+        "image_urls": [],
+        "num_images": 1,
+        "aspect_ratio": "16:9",
+        "output_format": "png",
+        "resolution": "1K",
+        "enable_web_search": false
+      },
+      "imageURLsStatus": "UNRESOLVED: upload authorized references; never pass these local paths to fal",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "reviewStatus": "PENDING"
+    },
+    {
+      "id": "B01-03",
+      "referenceImage": "references/03-qyxgear-atelier.png",
+      "referenceRole": "composition only; remove all interface and merchandise from generated plate",
+      "sourceAssetIdsForNativeUI": [
+        "VIS-019",
+        "VIS-029",
+        "VIS-031"
+      ],
+      "inputTemplate": {
+        "prompt": "Three staggered empty obsidian monolith islands for carry and footwear, folded metal back wall, dark empty left text zone.",
+        "image_urls": [],
+        "num_images": 1,
+        "aspect_ratio": "16:9",
+        "output_format": "png",
+        "resolution": "1K",
+        "enable_web_search": false
+      },
+      "imageURLsStatus": "UNRESOLVED: upload authorized references; never pass these local paths to fal",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "reviewStatus": "PENDING"
+    },
+    {
+      "id": "B01-04",
+      "referenceImage": "references/04-connected-collections.png",
+      "referenceRole": "composition only; remove all interface and merchandise from generated plate",
+      "sourceAssetIdsForNativeUI": [
+        "VIS-001",
+        "VIS-020",
+        "VIS-028"
+      ],
+      "inputTemplate": {
+        "prompt": "Balanced empty apparel alcove left and stepped gear shelves right, joined by narrow folded-metal architectural passage.",
+        "image_urls": [],
+        "num_images": 1,
+        "aspect_ratio": "16:9",
+        "output_format": "png",
+        "resolution": "1K",
+        "enable_web_search": false
+      },
+      "imageURLsStatus": "UNRESOLVED: upload authorized references; never pass these local paths to fal",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "reviewStatus": "PENDING"
+    },
+    {
+      "id": "B01-05",
+      "referenceImage": "references/05-product-spotlight.png",
+      "referenceRole": "composition only; remove all interface and merchandise from generated plate",
+      "sourceAssetIdsForNativeUI": [
+        "VIS-001",
+        "VIS-027"
+      ],
+      "inputTemplate": {
+        "prompt": "Empty graphite product niche occupying left 65 percent; quiet charcoal area right 35 percent for native detail panel.",
+        "image_urls": [],
+        "num_images": 1,
+        "aspect_ratio": "16:9",
+        "output_format": "png",
+        "resolution": "1K",
+        "enable_web_search": false
+      },
+      "imageURLsStatus": "UNRESOLVED: upload authorized references; never pass these local paths to fal",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "reviewStatus": "PENDING"
+    },
+    {
+      "id": "B01-06",
+      "referenceImage": "references/06-footwear-gallery.png",
+      "referenceRole": "composition only; remove all interface and merchandise from generated plate",
+      "sourceAssetIdsForNativeUI": [
+        "VIS-019",
+        "VIS-020",
+        "VIS-022"
+      ],
+      "inputTemplate": {
+        "prompt": "Low camera, three empty platinum-edge display plinths, folded graphite walls and clear upper-left headline area.",
+        "image_urls": [],
+        "num_images": 1,
+        "aspect_ratio": "16:9",
+        "output_format": "png",
+        "resolution": "1K",
+        "enable_web_search": false
+      },
+      "imageURLsStatus": "UNRESOLVED: upload authorized references; never pass these local paths to fal",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "reviewStatus": "PENDING"
+    },
+    {
+      "id": "B01-07",
+      "referenceImage": "references/07-complete-look.png",
+      "referenceRole": "composition only; remove all interface and merchandise from generated plate",
+      "sourceAssetIdsForNativeUI": [
+        "VIS-001",
+        "VIS-004",
+        "VIS-029"
+      ],
+      "inputTemplate": {
+        "prompt": "Tall empty mannequin platform left with two companion plinths and dark open right half for native look-builder controls.",
+        "image_urls": [],
+        "num_images": 1,
+        "aspect_ratio": "16:9",
+        "output_format": "png",
+        "resolution": "1K",
+        "enable_web_search": false
+      },
+      "imageURLsStatus": "UNRESOLVED: upload authorized references; never pass these local paths to fal",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "reviewStatus": "PENDING"
+    },
+    {
+      "id": "B01-08",
+      "referenceImage": "references/08-tablet-boutique.png",
+      "referenceRole": "composition only; remove all interface and merchandise from generated plate",
+      "sourceAssetIdsForNativeUI": [
+        "VIS-001",
+        "VIS-028"
+      ],
+      "inputTemplate": {
+        "prompt": "Compact broad boutique with empty garment rail zones left and bag pedestal right; balanced metal architecture suitable for tablet crop.",
+        "image_urls": [],
+        "num_images": 1,
+        "aspect_ratio": "4:3",
+        "output_format": "png",
+        "resolution": "1K",
+        "enable_web_search": false
+      },
+      "imageURLsStatus": "UNRESOLVED: upload authorized references; never pass these local paths to fal",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "reviewStatus": "PENDING"
+    },
+    {
+      "id": "B01-09",
+      "referenceImage": "references/09-mobile-qyxwear.png",
+      "referenceRole": "composition only; remove all interface and merchandise from generated plate",
+      "sourceAssetIdsForNativeUI": [
+        "VIS-001",
+        "VIS-002"
+      ],
+      "inputTemplate": {
+        "prompt": "Tall graphite folded niche with two empty garment display zones in upper middle, dark upper title area and clean lower space for native cards.",
+        "image_urls": [],
+        "num_images": 1,
+        "aspect_ratio": "9:16",
+        "output_format": "png",
+        "resolution": "1K",
+        "enable_web_search": false
+      },
+      "imageURLsStatus": "UNRESOLVED: upload authorized references; never pass these local paths to fal",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "reviewStatus": "PENDING"
+    },
+    {
+      "id": "B01-10",
+      "referenceImage": "references/10-mobile-qyxgear.png",
+      "referenceRole": "composition only; remove all interface and merchandise from generated plate",
+      "sourceAssetIdsForNativeUI": [
+        "VIS-027",
+        "VIS-019"
+      ],
+      "inputTemplate": {
+        "prompt": "Tall graphite canyon interior and empty backpack pedestal, smaller empty footwear ledge, dark title area and calm lower section.",
+        "image_urls": [],
+        "num_images": 1,
+        "aspect_ratio": "9:16",
+        "output_format": "png",
+        "resolution": "1K",
+        "enable_web_search": false
+      },
+      "imageURLsStatus": "UNRESOLVED: upload authorized references; never pass these local paths to fal",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "reviewStatus": "PENDING"
+    }
+  ]
+}

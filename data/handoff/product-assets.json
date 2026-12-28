@@ -1,0 +1,1072 @@
+[
+  {
+    "id": "VIS-001",
+    "observedFamily": "zip-hoodie",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-001.webp",
+    "sourcePathInArchive": "media/zip-hoodie/obsidian/VIS-001/01-transparent.webp",
+    "sha256": "2cd662814b0f123c927c4c8aa2dabf8d71f301afbfaed985d3e1012fd75570a7",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-002",
+    "observedFamily": "quarter-zip-base-layer",
+    "observedColorway": "platinum",
+    "imagePath": "/products/VIS-002.webp",
+    "sourcePathInArchive": "media/quarter-zip-base-layer/platinum/VIS-002/01-transparent.webp",
+    "sha256": "5b2ab4350e944f6cc2767d29a369ff1088bebba8f5c5950732608adf31ae5105",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-003",
+    "observedFamily": "quilted-vest",
+    "observedColorway": "champagne",
+    "imagePath": "/products/VIS-003.webp",
+    "sourcePathInArchive": "media/quilted-vest/champagne/VIS-003/01-transparent.webp",
+    "sha256": "5badbd70659619830f65414f3f8e6a273b4b814f17ba95874d02f291347e48dc",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-004",
+    "observedFamily": "articulated-cargo",
+    "observedColorway": "platinum-black",
+    "imagePath": "/products/VIS-004.webp",
+    "sourcePathInArchive": "media/articulated-cargo/platinum-black/VIS-004/01-transparent.webp",
+    "sha256": "3224641586be5bc5971bbc25d4e6d7e74bc131cc18a85e16f2b1848142bec50d",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-005",
+    "observedFamily": "cargo-trouser",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-005.webp",
+    "sourcePathInArchive": "media/cargo-trouser/obsidian/VIS-005/01-transparent.webp",
+    "sha256": "db81deb4bfc8db616757a9b9b2a1f6eea1959ca519005d5347a86fa4cb4b68cf",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-006",
+    "observedFamily": "hybrid-quilted-jacket",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-006.webp",
+    "sourcePathInArchive": "media/hybrid-quilted-jacket/obsidian/VIS-006/01-transparent.webp",
+    "sha256": "3fd8d59bee72a40691e86191bbdddf9d641adf79af92e216e4d3b2a61e95bb46",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-007",
+    "observedFamily": "articulated-cargo",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-007.webp",
+    "sourcePathInArchive": "media/articulated-cargo/champagne-black/VIS-007/01-transparent.webp",
+    "sha256": "e93b58d4a5761bf4d1646357ebe5c946bee564c738252b273adb3ffa8d83936c",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-008",
+    "observedFamily": "tapered-trouser",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-008.webp",
+    "sourcePathInArchive": "media/tapered-trouser/obsidian/VIS-008/01-transparent.webp",
+    "sha256": "eb0bb07c3392371b3331c14ef7385f8581b7bb7273c976f7e7f2656f570d210e",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-009",
+    "observedFamily": "collarless-quilted-jacket",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-009.webp",
+    "sourcePathInArchive": "media/collarless-quilted-jacket/graphite/VIS-009/01-transparent.webp",
+    "sha256": "f71aa2cf03d2c7f11d0874342f343b214cd4090e1f731f3a92f4ff97dcf7b6ab",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-010",
+    "observedFamily": "stand-collar-zip-jacket",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-010.webp",
+    "sourcePathInArchive": "media/stand-collar-zip-jacket/obsidian/VIS-010/01-transparent.webp",
+    "sha256": "4771b28defa04d4367c1c3cbfced8e67538c5555336d7d5d58ed5cebe5bc83dc",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-011",
+    "observedFamily": "polo",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-011.webp",
+    "sourcePathInArchive": "media/polo/obsidian/VIS-011/01-transparent.webp",
+    "sha256": "35e26af633a3269b3bb33c9747c0d079263498f33233f141eca3ead6e3638444",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-012",
+    "observedFamily": "straight-trouser",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-012.webp",
+    "sourcePathInArchive": "media/straight-trouser/graphite/VIS-012/01-transparent.webp",
+    "sha256": "66e72ea5df1e393e1f229eef7111d9b148a1a3f7591acaf06c8df22325513c24",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-013",
+    "observedFamily": "long-sleeve-base-layer",
+    "observedColorway": "obsidian-champagne",
+    "imagePath": "/products/VIS-013.webp",
+    "sourcePathInArchive": "media/long-sleeve-base-layer/obsidian-champagne/VIS-013/01-transparent.webp",
+    "sha256": "3e1a840ef3f5707fb128e4af126775f4aac8944f1f65f0331475dfb16600fce4",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-014",
+    "observedFamily": "sleeveless-base-layer",
+    "observedColorway": "champagne",
+    "imagePath": "/products/VIS-014.webp",
+    "sourcePathInArchive": "media/sleeveless-base-layer/champagne/VIS-014/01-transparent.webp",
+    "sha256": "6ef9fdd532c6ea12ce368185f48d9742aa160d6d39a0a4b356c362d147941bfd",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-015",
+    "observedFamily": "quarter-zip-knit",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-015.webp",
+    "sourcePathInArchive": "media/quarter-zip-knit/graphite/VIS-015/01-transparent.webp",
+    "sha256": "83b38b429c301861c00e39c3bd1d6d4f1935fb8e6a9e3e8ad92e45bae4972385",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-016",
+    "observedFamily": "drawstring-trouser",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-016.webp",
+    "sourcePathInArchive": "media/drawstring-trouser/graphite/VIS-016/01-transparent.webp",
+    "sha256": "05bf6c0b03bf0a753c2e2f94c23e1427ee6eb2e2ff724e0d804ea6aed5fc4ffd",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-017",
+    "observedFamily": "short-sleeve-base-layer",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-017.webp",
+    "sourcePathInArchive": "media/short-sleeve-base-layer/obsidian/VIS-017/01-transparent.webp",
+    "sha256": "08783255d93fe8bdb90656e14fc625331882356160a527af9999b9f318b83b63",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-018",
+    "observedFamily": "track-jacket",
+    "observedColorway": "champagne",
+    "imagePath": "/products/VIS-018.webp",
+    "sourcePathInArchive": "media/track-jacket/champagne/VIS-018/01-transparent.webp",
+    "sha256": "4d877464c1fecad7fd5305a32d8f17a4dcd68c8b74b50571f2be1870c19b3f39",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-019",
+    "observedFamily": "trail-low-sneaker",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-019.webp",
+    "sourcePathInArchive": "media/trail-low-sneaker/graphite/VIS-019/01-transparent.webp",
+    "sha256": "3a00227b551414b0895a9afc83c72296cd9547969672e922fd00b1fac31a3002",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-020",
+    "observedFamily": "contrast-sneaker",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-020.webp",
+    "sourcePathInArchive": "media/contrast-sneaker/champagne-black/VIS-020/01-transparent.webp",
+    "sha256": "6e0550748aa22934d29495ba348a25e95996a80c08ff8e757ac7bbb72a9c464d",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-021",
+    "observedFamily": "lace-up-boot",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-021.webp",
+    "sourcePathInArchive": "media/lace-up-boot/obsidian/VIS-021/01-transparent.webp",
+    "sha256": "0de8cbf07a2f892cceb4ffb475d3798a5db5d9d1d3572d948e44544764638ab3",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-022",
+    "observedFamily": "lace-up-boot",
+    "observedColorway": "platinum-black",
+    "imagePath": "/products/VIS-022.webp",
+    "sourcePathInArchive": "media/lace-up-boot/platinum-black/VIS-022/01-transparent.webp",
+    "sha256": "a0d5d4dd9e93be9f6cf614387d358509e3717c5c51e190a1eed9f689486ca191",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-023",
+    "observedFamily": "slip-on-sneaker",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-023.webp",
+    "sourcePathInArchive": "media/slip-on-sneaker/obsidian/VIS-023/01-transparent.webp",
+    "sha256": "64962196f26fdadb6e778a45322d4e4450bcf83151de1c7373f909e6322c6ff6",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-024",
+    "observedFamily": "hybrid-trail-shoe",
+    "observedColorway": "graphite-platinum",
+    "imagePath": "/products/VIS-024.webp",
+    "sourcePathInArchive": "media/hybrid-trail-shoe/graphite-platinum/VIS-024/01-transparent.webp",
+    "sha256": "d5f8800b26841868b56c35dea13ef5f8177ef51757fff597806a0f4f7cc2315e",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-025",
+    "observedFamily": "chelsea-boot",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-025.webp",
+    "sourcePathInArchive": "media/chelsea-boot/obsidian/VIS-025/01-transparent.webp",
+    "sha256": "f7d18bdfc561c83183c0fe5f46a52c69faf50d2e15c0a04f604cc72fbffdc710",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-026",
+    "observedFamily": "court-sneaker",
+    "observedColorway": "obsidian-platinum",
+    "imagePath": "/products/VIS-026.webp",
+    "sourcePathInArchive": "media/court-sneaker/obsidian-platinum/VIS-026/01-transparent.webp",
+    "sha256": "5fc50a19a1bf49ce070eac2fe32b9615d3858067f76163b53e9d6ccd8573b70a",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-027",
+    "observedFamily": "commuter-backpack",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-027.webp",
+    "sourcePathInArchive": "media/commuter-backpack/graphite/VIS-027/01-transparent.webp",
+    "sha256": "fe2af2a44aab75caced7fc53a10e3bf80c83d6458063fd3b1475dee9685eea0b",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-028",
+    "observedFamily": "duffel-bag",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-028.webp",
+    "sourcePathInArchive": "media/duffel-bag/champagne-black/VIS-028/01-transparent.webp",
+    "sha256": "e98a15c755f7952ce7da4826b8cf56a2ceffc59722762027c7267774991209b9",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-029",
+    "observedFamily": "rolltop-backpack",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-029.webp",
+    "sourcePathInArchive": "media/rolltop-backpack/graphite/VIS-029/01-transparent.webp",
+    "sha256": "9f1d2f0202cf8ed38a7f5679a4ef133366b5abdb620a19fc57fe40c07f9ae6e4",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-030",
+    "observedFamily": "sling-bag",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-030.webp",
+    "sourcePathInArchive": "media/sling-bag/graphite/VIS-030/01-transparent.webp",
+    "sha256": "4b5600973baeb78a5c9aaccbf8115ca62ae3abaffcf5b510dfbf483bc291e635",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-031",
+    "observedFamily": "messenger-bag",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-031.webp",
+    "sourcePathInArchive": "media/messenger-bag/graphite/VIS-031/01-transparent.webp",
+    "sha256": "96dcde6f4275d1c7dc7e306ee159f32d3604037df25748f27dbe82f13844c286",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-032",
+    "observedFamily": "structured-tote",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-032.webp",
+    "sourcePathInArchive": "media/structured-tote/obsidian/VIS-032/01-transparent.webp",
+    "sha256": "2d7bd05e0b436e88c024a71055ad2c6e93b11ecd938ed95abf6879e17f4b205f",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-033",
+    "observedFamily": "waist-bag",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-033.webp",
+    "sourcePathInArchive": "media/waist-bag/graphite/VIS-033/01-transparent.webp",
+    "sha256": "9d642d9cd49a6558305716a604f00ec23cb8dd17b877970f2ae1f474c5f1dba5",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-034",
+    "observedFamily": "compact-crossbody",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-034.webp",
+    "sourcePathInArchive": "media/compact-crossbody/champagne-black/VIS-034/01-transparent.webp",
+    "sha256": "e212f9f6ae6bd988e67b0682a2ba62fc5b8a1a1896dcf6c2aa6df0dcf3629c9b",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-035",
+    "observedFamily": "utility-backpack",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-035.webp",
+    "sourcePathInArchive": "media/utility-backpack/graphite/VIS-035/01-transparent.webp",
+    "sha256": "3e588e14fb0cc02caf79d8287a383522e273d29a733c868fff429ba350a91fee",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-036",
+    "observedFamily": "convertible-tote-pack",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-036.webp",
+    "sourcePathInArchive": "media/convertible-tote-pack/graphite/VIS-036/01-transparent.webp",
+    "sha256": "7707dd3559168394733910de74d508460f8abf0e3df876e4fd31551b50c6bdee",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-037",
+    "observedFamily": "cap-gloves-set",
+    "observedColorway": "platinum-black",
+    "imagePath": "/products/VIS-037.webp",
+    "sourcePathInArchive": "media/cap-gloves-set/platinum-black/VIS-037/01-transparent.webp",
+    "sha256": "43a7edbd2f278eb030d6ebc49dc16b127b4c6d1838f22d3c96825d84b4e4ba1a",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-038",
+    "observedFamily": "belt-gloves-set",
+    "observedColorway": "obsidian-champagne",
+    "imagePath": "/products/VIS-038.webp",
+    "sourcePathInArchive": "media/belt-gloves-set/obsidian-champagne/VIS-038/01-transparent.webp",
+    "sha256": "63e32d22d03c546181179d2cc78621738d0b700c6ef8337dde6c945712c83733",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-039",
+    "observedFamily": "full-finger-gloves",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-039.webp",
+    "sourcePathInArchive": "media/full-finger-gloves/obsidian/VIS-039/01-transparent.webp",
+    "sha256": "8b355192d28c064477cfbd04100736facfb3a2ed0831c4aede9a011dac24b701",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-040",
+    "observedFamily": "full-finger-gloves",
+    "observedColorway": "platinum",
+    "imagePath": "/products/VIS-040.webp",
+    "sourcePathInArchive": "media/full-finger-gloves/platinum/VIS-040/01-transparent.webp",
+    "sha256": "deed56f83ca8e04ed3e151ef5130bdb6a3cd26bec608002d237c7e0bac85a17d",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-041",
+    "observedFamily": "gaiter-gloves-set",
+    "observedColorway": "platinum",
+    "imagePath": "/products/VIS-041.webp",
+    "sourcePathInArchive": "media/gaiter-gloves-set/platinum/VIS-041/01-transparent.webp",
+    "sha256": "4696f0c3ee56216d03dbb27a255c97b83d6fd55b475c78185c21b83a1949e3ad",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-042",
+    "observedFamily": "fingerless-gloves",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-042.webp",
+    "sourcePathInArchive": "media/fingerless-gloves/graphite/VIS-042/01-transparent.webp",
+    "sha256": "decf3ec6d2dc4ef415ac4ff3f89a987c7631421e72647c94cae83be7b4cef3ab",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-043",
+    "observedFamily": "cap-gloves-set",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-043.webp",
+    "sourcePathInArchive": "media/cap-gloves-set/champagne-black/VIS-043/01-transparent.webp",
+    "sha256": "0b911be3a24991ea2d54c55a0b0c9df5251141adbac91e4b955641a5dbd64435",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-044",
+    "observedFamily": "belt-gloves-set",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-044.webp",
+    "sourcePathInArchive": "media/belt-gloves-set/graphite/VIS-044/01-transparent.webp",
+    "sha256": "bc9639902f4bbbc2f2ffbbf96e384d593f41066522dc0238f4ea00a0bf139997",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-045",
+    "observedFamily": "gaiter-gloves-set",
+    "observedColorway": "obsidian-champagne",
+    "imagePath": "/products/VIS-045.webp",
+    "sourcePathInArchive": "media/gaiter-gloves-set/obsidian-champagne/VIS-045/01-transparent.webp",
+    "sha256": "d43922122266b95c71ba8adba59ef58416588d4f93006b35702c6a08b910ac5b",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-046",
+    "observedFamily": "cap-gloves-set",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-046.webp",
+    "sourcePathInArchive": "media/cap-gloves-set/obsidian/VIS-046/01-transparent.webp",
+    "sha256": "a3f75c28a5f86015b4bee977296d5eddceca3c97aeef48e900969b80fcaf8006",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-047",
+    "observedFamily": "baseball-cap",
+    "observedColorway": "platinum-black",
+    "imagePath": "/products/VIS-047.webp",
+    "sourcePathInArchive": "media/baseball-cap/platinum-black/VIS-047/01-transparent.webp",
+    "sha256": "c398b5b380cd1a541ed2ac657fcd6da4220a4b8ace783498e9302057a1b518d0",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-048",
+    "observedFamily": "baseball-cap",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-048.webp",
+    "sourcePathInArchive": "media/baseball-cap/obsidian/VIS-048/01-transparent.webp",
+    "sha256": "1ffd44e29fcde80b179bb11af80585bcdd2869eb5ff672e21e25a1d6127ef2eb",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-049",
+    "observedFamily": "baseball-cap",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-049.webp",
+    "sourcePathInArchive": "media/baseball-cap/champagne-black/VIS-049/01-transparent.webp",
+    "sha256": "74aa1a0b99383e9b2c20294d6e66e585d8de368d92c716f5d8d2e6297274557c",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-050",
+    "observedFamily": "webbing-belt",
+    "observedColorway": "obsidian-champagne",
+    "imagePath": "/products/VIS-050.webp",
+    "sourcePathInArchive": "media/webbing-belt/obsidian-champagne/VIS-050/01-transparent.webp",
+    "sha256": "be9baec8a7f3577e6846d09d9b798d6be7633813c9182a7b406f6ae898023cce",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-051",
+    "observedFamily": "webbing-belt",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-051.webp",
+    "sourcePathInArchive": "media/webbing-belt/graphite/VIS-051/01-transparent.webp",
+    "sha256": "6267e35e7efe102a0443baf9bfdcb2833a6e5a8dbac2c5e31a3a8ec0a10db572",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-052",
+    "observedFamily": "neck-gaiter",
+    "observedColorway": "platinum",
+    "imagePath": "/products/VIS-052.webp",
+    "sourcePathInArchive": "media/neck-gaiter/platinum/VIS-052/01-transparent.webp",
+    "sha256": "f9d021c0b645059fa61d69ca900dc873efa8221c58db99489fdbcb055fc3cf43",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-053",
+    "observedFamily": "neck-gaiter",
+    "observedColorway": "obsidian-champagne",
+    "imagePath": "/products/VIS-053.webp",
+    "sourcePathInArchive": "media/neck-gaiter/obsidian-champagne/VIS-053/01-transparent.webp",
+    "sha256": "fc05e9a388fec0b12d12ab0ab1ce11524aade1e168b2c757dd0ab47c38bcf9d7",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-054",
+    "observedFamily": "hooded-anorak",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-054.webp",
+    "sourcePathInArchive": "media/hooded-anorak/champagne-black/VIS-054/01-transparent.webp",
+    "sha256": "7f577f19400ce2504eea4d38e8d2a951f00e9208a0259476db2b5a258a067ab7",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-055",
+    "observedFamily": "polo",
+    "observedColorway": "champagne",
+    "imagePath": "/products/VIS-055.webp",
+    "sourcePathInArchive": "media/polo/champagne/VIS-055/01-transparent.webp",
+    "sha256": "3fe483fb3d065c627abc25042091445e1b63ebe96120e452d298c29657e0cc70",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-056",
+    "observedFamily": "hoodie-cargo-look",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-056.webp",
+    "sourcePathInArchive": "media/hoodie-cargo-look/obsidian/VIS-056/01-transparent.webp",
+    "sha256": "b609b048e458f611216449f8733c7a04a750bd5d38f37aa3e6349047b55aa31f",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-057",
+    "observedFamily": "blazer-travel-look",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-057.webp",
+    "sourcePathInArchive": "media/blazer-travel-look/graphite/VIS-057/01-transparent.webp",
+    "sha256": "7b3ae6dc77975509b2bf248a788c6ae07f4973ae3fdfe549823e2ffad70f681d",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-058",
+    "observedFamily": "track-travel-look",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-058.webp",
+    "sourcePathInArchive": "media/track-travel-look/champagne-black/VIS-058/01-transparent.webp",
+    "sha256": "175e1453c075070feb388ff33656ec4ce2c0f3047cc2ffc6c44e6163b3a27e7c",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-059",
+    "observedFamily": "vest-utility-look",
+    "observedColorway": "platinum-black",
+    "imagePath": "/products/VIS-059.webp",
+    "sourcePathInArchive": "media/vest-utility-look/platinum-black/VIS-059/01-transparent.webp",
+    "sha256": "3fc0b27b382a1905a8be0cafadb96fb11daab4dcb0c7bfb66320686b4608e7c6",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-060",
+    "observedFamily": "quarter-zip-shorts-look",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-060.webp",
+    "sourcePathInArchive": "media/quarter-zip-shorts-look/obsidian/VIS-060/01-transparent.webp",
+    "sha256": "87f450650ac1d471c8f8a0b481ab38f25e2b090b72eeff4868cb28684b4f1f51",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-061",
+    "observedFamily": "expedition-look",
+    "observedColorway": "platinum-black",
+    "imagePath": "/products/VIS-061.webp",
+    "sourcePathInArchive": "media/expedition-look/platinum-black/VIS-061/01-transparent.webp",
+    "sha256": "bbcbb20731f9f97d37be3289cec7b51b8cc210d87b3c01d18d38f14e20dad5f0",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-062",
+    "observedFamily": "polo-transit-look",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-062.webp",
+    "sourcePathInArchive": "media/polo-transit-look/champagne-black/VIS-062/01-transparent.webp",
+    "sha256": "7571c57097b785aa85a2a81f86493e65e530a90ed21eab98cce78a5d9677e772",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-063",
+    "observedFamily": "bomber-utility-look",
+    "observedColorway": "obsidian-champagne",
+    "imagePath": "/products/VIS-063.webp",
+    "sourcePathInArchive": "media/bomber-utility-look/obsidian-champagne/VIS-063/01-transparent.webp",
+    "sha256": "49516fb4ada6f4f9ee918b7a8a26cc4d6df5f0ba6e9ef8ec2dacd6f5846102db",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-064",
+    "observedFamily": "anorak-expedition-look",
+    "observedColorway": "platinum-black",
+    "imagePath": "/products/VIS-064.webp",
+    "sourcePathInArchive": "media/anorak-expedition-look/platinum-black/VIS-064/01-transparent.webp",
+    "sha256": "47f93b6029bdabf466b7d195a8fb404c1df0dae1c4fa2e97c41039393bc922af",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-065",
+    "observedFamily": "parka-winter-look",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-065.webp",
+    "sourcePathInArchive": "media/parka-winter-look/obsidian/VIS-065/01-transparent.webp",
+    "sha256": "603f63a774c6060400ecd9ccdd752daf153f9d5393dfc4dcd16b2bddda8d9dbf",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-066",
+    "observedFamily": "hoodie-jogger-set",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-066.webp",
+    "sourcePathInArchive": "media/hoodie-jogger-set/obsidian/VIS-066/01-transparent.webp",
+    "sha256": "e9bae1c3f2cafdec8fbf762a40c34c33750986bc3320750198adefe4c81a3a9d",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-067",
+    "observedFamily": "quarter-zip-jogger-set",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-067.webp",
+    "sourcePathInArchive": "media/quarter-zip-jogger-set/graphite/VIS-067/01-transparent.webp",
+    "sha256": "2136550bac0ef31a057f8cee8c75e7307ff0e8e4197d12a66f89738c8268e7ed",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-068",
+    "observedFamily": "quilted-vest",
+    "observedColorway": "champagne",
+    "imagePath": "/products/VIS-068.webp",
+    "sourcePathInArchive": "media/quilted-vest/champagne/VIS-068/01-transparent.webp",
+    "sha256": "a43bc4b28e61164735dde931238a18b021f90b5b9f8e80f4fb4fee1ebf480c1f",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-069",
+    "observedFamily": "hybrid-quilted-jacket",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-069.webp",
+    "sourcePathInArchive": "media/hybrid-quilted-jacket/obsidian/VIS-069/01-transparent.webp",
+    "sha256": "aac9c423fd723f3e071e5f6a34c29cf343bb79e0d4c1439e5d2d933e955054ed",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-070",
+    "observedFamily": "crew-neck-sweatshirt",
+    "observedColorway": "platinum",
+    "imagePath": "/products/VIS-070.webp",
+    "sourcePathInArchive": "media/crew-neck-sweatshirt/platinum/VIS-070/01-transparent.webp",
+    "sha256": "5d7fc77af28d0d6fd038e67c1f69daa985edcb8ed2f8d46906b522e5793184fe",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-071",
+    "observedFamily": "mock-neck-knit",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-071.webp",
+    "sourcePathInArchive": "media/mock-neck-knit/graphite/VIS-071/01-transparent.webp",
+    "sha256": "6bec48f64bbdd362decaaac5fd39ed45e2cb0216b750a2fc78c0b3e1d10eca15",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-072",
+    "observedFamily": "stand-collar-zip-jacket",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-072.webp",
+    "sourcePathInArchive": "media/stand-collar-zip-jacket/obsidian/VIS-072/01-transparent.webp",
+    "sha256": "ea29edee77b086c074ba8c40b7ce30787fedae2da23cc7afca014c8d2bae72c8",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-073",
+    "observedFamily": "anorak-trouser-set",
+    "observedColorway": "champagne",
+    "imagePath": "/products/VIS-073.webp",
+    "sourcePathInArchive": "media/anorak-trouser-set/champagne/VIS-073/01-transparent.webp",
+    "sha256": "b572a0f2209f92d2a6d807e42f5a17c68cb205aee10a4d9b032c67f083bfc01a",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-074",
+    "observedFamily": "track-jacket-trouser-set",
+    "observedColorway": "champagne",
+    "imagePath": "/products/VIS-074.webp",
+    "sourcePathInArchive": "media/track-jacket-trouser-set/champagne/VIS-074/01-transparent.webp",
+    "sha256": "69d4623d288358df11541fcecebfd3fd8723944e748b926b060c00e6df75108c",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-075",
+    "observedFamily": "collarless-quilted-jacket",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-075.webp",
+    "sourcePathInArchive": "media/collarless-quilted-jacket/graphite/VIS-075/01-transparent.webp",
+    "sha256": "b0faba6d2e6c79e69da5d695f31f82932831254e1aa07adde1aa1deebc6c0136",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-076",
+    "observedFamily": "short-sleeve-base-layer",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-076.webp",
+    "sourcePathInArchive": "media/short-sleeve-base-layer/obsidian/VIS-076/01-transparent.webp",
+    "sha256": "f1360d3e560d46b9a4c50d263534b75058342541ea9b62d7bb7049f380331a4a",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-077",
+    "observedFamily": "sleeveless-base-layer",
+    "observedColorway": "champagne",
+    "imagePath": "/products/VIS-077.webp",
+    "sourcePathInArchive": "media/sleeveless-base-layer/champagne/VIS-077/01-transparent.webp",
+    "sha256": "793533c0ff1e49ccb4e362b7cc21388297bd27e00e76535032233e0b44dfb77e",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-078",
+    "observedFamily": "long-sleeve-base-layer",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-078.webp",
+    "sourcePathInArchive": "media/long-sleeve-base-layer/graphite/VIS-078/01-transparent.webp",
+    "sha256": "fd0e6ec341c7215111abc721f638b77fd7e193a45b66139aa167a6334009ff90",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-079",
+    "observedFamily": "polo",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-079.webp",
+    "sourcePathInArchive": "media/polo/obsidian/VIS-079/01-transparent.webp",
+    "sha256": "7d5dccd8cbb4139c80152e5a6bbe61d4825006431f9b53b7933eaad289216ee8",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-080",
+    "observedFamily": "quarter-zip-base-layer",
+    "observedColorway": "platinum",
+    "imagePath": "/products/VIS-080.webp",
+    "sourcePathInArchive": "media/quarter-zip-base-layer/platinum/VIS-080/01-transparent.webp",
+    "sha256": "4fec5f1ea16adba14ccf310f1b367e11a6c0ba58f9ad452915240945431f863b",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-081",
+    "observedFamily": "mock-neck-base-layer",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-081.webp",
+    "sourcePathInArchive": "media/mock-neck-base-layer/graphite/VIS-081/01-transparent.webp",
+    "sha256": "c13072fb3bdbb0798aa5bede639814d30aa495e6014d2d0a597762bc67fca1d8",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-082",
+    "observedFamily": "polo-trouser-set",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-082.webp",
+    "sourcePathInArchive": "media/polo-trouser-set/champagne-black/VIS-082/01-transparent.webp",
+    "sha256": "07431cb9a0e683f09ac5a1aa462f4207850f5c9905b3b9aad98ac8393266bb89",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-083",
+    "observedFamily": "hooded-base-layer",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-083.webp",
+    "sourcePathInArchive": "media/hooded-base-layer/obsidian/VIS-083/01-transparent.webp",
+    "sha256": "7c9e9e6fd383a253598a9b96e9c80693880ff7181ab03202beaf4ba2d79f953c",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-084",
+    "observedFamily": "sleeveless-mock-neck",
+    "observedColorway": "platinum",
+    "imagePath": "/products/VIS-084.webp",
+    "sourcePathInArchive": "media/sleeveless-mock-neck/platinum/VIS-084/01-transparent.webp",
+    "sha256": "6e6888156ab16aad062af2968456e515960fde5bce328e6eb7e211e82a6a836b",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-085",
+    "observedFamily": "long-sleeve-base-layer",
+    "observedColorway": "obsidian-champagne",
+    "imagePath": "/products/VIS-085.webp",
+    "sourcePathInArchive": "media/long-sleeve-base-layer/obsidian-champagne/VIS-085/01-transparent.webp",
+    "sha256": "1f1650b49d873d36d5eaacadfaeee60193ca0b38e590ebaafd05215eed28402b",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-086",
+    "observedFamily": "cargo-trouser",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-086.webp",
+    "sourcePathInArchive": "media/cargo-trouser/obsidian/VIS-086/01-transparent.webp",
+    "sha256": "413c3278dca814aaa9fadfd629cbe31a128cdc416199a9abbab8aa11e7806608",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-087",
+    "observedFamily": "straight-trouser",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-087.webp",
+    "sourcePathInArchive": "media/straight-trouser/graphite/VIS-087/01-transparent.webp",
+    "sha256": "248c2c0095e5987d2de198e80e9af6a536df7e92d53dddddce1199ed569dcf32",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-088",
+    "observedFamily": "articulated-cargo",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-088.webp",
+    "sourcePathInArchive": "media/articulated-cargo/champagne-black/VIS-088/01-transparent.webp",
+    "sha256": "50474952f8f05788421a553f86ad88f153236fac5f63cb411a589c7e25086408",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-089",
+    "observedFamily": "cargo-jogger",
+    "observedColorway": "obsidian-champagne",
+    "imagePath": "/products/VIS-089.webp",
+    "sourcePathInArchive": "media/cargo-jogger/obsidian-champagne/VIS-089/01-transparent.webp",
+    "sha256": "8d88f9df28dc648760536c516e47381d38a2c5abd83b73724a7e30eb56790aec",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-090",
+    "observedFamily": "articulated-cargo",
+    "observedColorway": "platinum-black",
+    "imagePath": "/products/VIS-090.webp",
+    "sourcePathInArchive": "media/articulated-cargo/platinum-black/VIS-090/01-transparent.webp",
+    "sha256": "8f07db1a4e60cb595ec8cd3c00d342d9c47c237f8912e57ad2c7f347e4562346",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-091",
+    "observedFamily": "articulated-technical-trouser",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-091.webp",
+    "sourcePathInArchive": "media/articulated-technical-trouser/graphite/VIS-091/01-transparent.webp",
+    "sha256": "a6fc0d0a1498e69cfaf2410d01a79c5315bdd71c3514589894b7bbe8874aec03",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-092",
+    "observedFamily": "cargo-shorts",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-092.webp",
+    "sourcePathInArchive": "media/cargo-shorts/obsidian/VIS-092/01-transparent.webp",
+    "sha256": "2114e8dac66ca5dd6db6867e2e38d4a4cc602a72ff0ef1e1c60196c48abdc751",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-093",
+    "observedFamily": "athletic-shorts",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/VIS-093.webp",
+    "sourcePathInArchive": "media/athletic-shorts/champagne-black/VIS-093/01-transparent.webp",
+    "sha256": "8db5315c7b0f1600376eeaa80061034b6ce6ed8b74da0a7c87de15648b01d467",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-094",
+    "observedFamily": "tapered-trouser",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/VIS-094.webp",
+    "sourcePathInArchive": "media/tapered-trouser/obsidian/VIS-094/01-transparent.webp",
+    "sha256": "4ad49db6a4f13fd509997b74bf6cdf91feb0a41e2719c14abf7490e114827efc",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "VIS-095",
+    "observedFamily": "drawstring-trouser",
+    "observedColorway": "graphite",
+    "imagePath": "/products/VIS-095.webp",
+    "sourcePathInArchive": "media/drawstring-trouser/graphite/VIS-095/01-transparent.webp",
+    "sha256": "171e16239f25edce18014275432e38075d1034c7bd9b7e375317d735effd7046",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-001",
+    "observedFamily": "layered-blazer",
+    "observedColorway": "graphite",
+    "imagePath": "/products/CROP-001.webp",
+    "sourcePathInArchive": "media/layered-blazer/graphite/CROP-001/01-transparent.webp",
+    "sha256": "5e4de6420c5b73f355d958abd1d50974a09c0cd886e5d440933a3bb51dc10971",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-002",
+    "observedFamily": "cargo-shorts",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/CROP-002.webp",
+    "sourcePathInArchive": "media/cargo-shorts/obsidian/CROP-002/01-transparent.webp",
+    "sha256": "a5b212d966c1e32bff2da6181afa4443c050f76d61514a181edc786c017069be",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-003",
+    "observedFamily": "layered-hooded-jacket",
+    "observedColorway": "platinum-black",
+    "imagePath": "/products/CROP-003.webp",
+    "sourcePathInArchive": "media/layered-hooded-jacket/platinum-black/CROP-003/01-transparent.webp",
+    "sha256": "8920414bbf240472a3969944a0173edde7da2690d1a09587d5710b8778edf71e",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-004",
+    "observedFamily": "rolltop-backpack",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/CROP-004.webp",
+    "sourcePathInArchive": "media/rolltop-backpack/obsidian/CROP-004/01-transparent.webp",
+    "sha256": "113b3e4a666913d5a85f3e0f951c6e22dc8ae26d481c5d02e973626d8a8de662",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-005",
+    "observedFamily": "wristwatch",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/CROP-005.webp",
+    "sourcePathInArchive": "media/wristwatch/obsidian/CROP-005/01-transparent.webp",
+    "sha256": "e33e295b45d610dd33c27b7e275f5f15fcc1f6509a37a73d8e634dfdb0280599",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-006",
+    "observedFamily": "polo",
+    "observedColorway": "champagne",
+    "imagePath": "/products/CROP-006.webp",
+    "sourcePathInArchive": "media/polo/champagne/CROP-006/01-transparent.webp",
+    "sha256": "6bb757a4450bdc74c65eafe55dd1af8c3d967b2c0cbd0208f4108ce34d93d46f",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-007",
+    "observedFamily": "hooded-anorak",
+    "observedColorway": "platinum-black",
+    "imagePath": "/products/CROP-007.webp",
+    "sourcePathInArchive": "media/hooded-anorak/platinum-black/CROP-007/01-transparent.webp",
+    "sha256": "4a33cf55da89694b6adb3634ad3327dde2ee01f71621324a3a05f77daa8e2e95",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-008",
+    "observedFamily": "neck-gaiter",
+    "observedColorway": "platinum",
+    "imagePath": "/products/CROP-008.webp",
+    "sourcePathInArchive": "media/neck-gaiter/platinum/CROP-008/01-transparent.webp",
+    "sha256": "4be0f6de7c5ea3ea75b72dfe571cab879c326eba82ea2f37f717b10a05cd84e6",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-009",
+    "observedFamily": "waist-bag",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/CROP-009.webp",
+    "sourcePathInArchive": "media/waist-bag/obsidian/CROP-009/01-transparent.webp",
+    "sha256": "7d33bdba466da257752cf6efb2b415960fcd9c94fd5d0c39997e71891c6a7a9a",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-010",
+    "observedFamily": "webbing-belt",
+    "observedColorway": "graphite",
+    "imagePath": "/products/CROP-010.webp",
+    "sourcePathInArchive": "media/webbing-belt/graphite/CROP-010/01-transparent.webp",
+    "sha256": "1c9d40dbed9cf2b7c1a3af873852bd8078d70c1c79bbc8afc23aac5b4c9045ec",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-011",
+    "observedFamily": "track-jacket-layered",
+    "observedColorway": "champagne-black",
+    "imagePath": "/products/CROP-011.webp",
+    "sourcePathInArchive": "media/track-jacket-layered/champagne-black/CROP-011/01-transparent.webp",
+    "sha256": "b3d30fb4a751006f5a3e174cf65a373992134fe713364b4ddb616cf640e5b839",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  },
+  {
+    "id": "CROP-012",
+    "observedFamily": "baseball-cap",
+    "observedColorway": "obsidian",
+    "imagePath": "/products/CROP-012.webp",
+    "sourcePathInArchive": "media/baseball-cap/obsidian/CROP-012/01-transparent.webp",
+    "sha256": "f68b7dd9a7a456f896d41f5b0e55596273e4f5c7eb9aa42ef681c56b8780dbf7",
+    "verificationStatus": "concept; approval required",
+    "approvedSKU": null
+  }
+]
