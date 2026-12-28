@@ -1325,6 +1325,7 @@ class QYXStore {
 
     // Canvas drag + raycast hover & click
     const updateNDC = (e) => {
+      if (!this.pointerNDC || this.root.classList.contains('is-flat')) return;
       const rect = this.canvas.getBoundingClientRect();
       this.pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       this.pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
