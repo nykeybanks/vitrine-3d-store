@@ -1740,3 +1740,4 @@ body {
   .vs .vs-menu button[data-editorial-scene="wear"] { display: none; }
   .vs .vs-menu button[data-saved-open] [data-saved-count] { display: none; }
 }
+.vs .editorial-mast { pointer-events: auto; }

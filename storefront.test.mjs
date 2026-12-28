@@ -24,3 +24,7 @@ test('paid generation is a build-only explicit opt-in, not a browser action', as
   assert.doesNotMatch(source, /FAL_KEY|fal\.run|Authorization/);
   assert.match(build, /num_images: 1/);
 });
+test('the interactive brand masthead overrides the original decorative pointer rule', async () => {
+  const css = await readFile(new URL('./styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.vs \.editorial-mast\s*\{\s*pointer-events: auto;\s*\}/);
+});
