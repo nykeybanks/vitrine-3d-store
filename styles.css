@@ -1741,3 +1741,6 @@ body {
   .vs .vs-menu button[data-saved-open] [data-saved-count] { display: none; }
 }
 .vs .editorial-mast { pointer-events: auto; }
+
+.editorial-look-link{color:#e5dcc6;text-decoration:none;font:500 12px var(--vs-sans);border:1px solid #626a72;border-radius:20px;padding:10px 14px;white-space:nowrap}
+@media(max-width:760px){.editorial-look-link{position:fixed;bottom:80px;right:12px;background:#161b20;z-index:16;font-size:11px}}
