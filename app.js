@@ -223,6 +223,10 @@ class QYXStore {
     this.renderCatalog();
     this.savedCountEls.forEach((element) => { element.textContent = String(this.storeState.savedIds.length); });
     this.bagCountEl.textContent = String(this.cartCount);
+    const linkedProduct = initialParams.get('product');
+    const linkedIndex = this.items.findIndex(item => item.id === linkedProduct);
+    if (linkedIndex >= 0) this.openProduct(linkedIndex);
+
 
     // Keep the editorial landing lightweight; initialize WebGL only on room entry.
   }

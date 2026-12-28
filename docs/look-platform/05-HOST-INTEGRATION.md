@@ -12,7 +12,7 @@ const api = mountLookPlatform(root, {
   }
 });
 ```
-This adapter belongs inside a host scope that actually has access to the store controller. The standalone page does not expose that controller globally. Alternatively, navigate to a validated product route or open your host dialog. Do not construct navigation URLs from untrusted input without validation.
+This adapter belongs inside a host scope that actually has access to the store controller. The standalone page does not expose that controller globally; the shipped QYX demo instead uses `../?product=<known-id>` and the existing storefront resolves that ID against its catalog. Alternatively, navigate to a validated product route or open your host dialog. Do not construct navigation URLs from untrusted input without validation.
 
 ## Demo bag
 1. Keep enableAddLook false until the host adapter exists.
@@ -35,7 +35,7 @@ onAddLook(look) {
 The platform stores look IDs under its own storageKey. QYXstore's existing saved collection stores product IDs. These are deliberately separate concepts. To sync them, listen for look:save and map the look's product IDs to your host rules. Decide whether unsaving a look should remove individually saved products; do not silently delete user choices. No account sync is provided.
 
 ## QYXstore integration shipped here
-A non-invasive Look Platform link opens `/look-platform/` from the existing header. QYXstore home, native catalog and 3D room are retained. The standalone route uses qyx-config.js to translate original SKU media into the reusable contract. Product selection announces the chosen item; it does not silently alter the existing store bag.
+A non-invasive Look Platform link opens `/look-platform/` from the existing header. QYXstore home, native catalog and 3D room are retained. The standalone route uses qyx-config.js to translate original SKU media into the reusable contract. Product selection navigates to the existing storefront using a validated product ID query parameter, where the native product panel opens. It does not silently alter the existing store bag.
 
 ## Security and paid services
 No secrets, provider keys, fal calls or payment handlers belong in the component. No public generation proxy is introduced. Any future server feature needs authentication, input validation, rate/spend controls and explicit user approval. Keep source and imagery permissions separate from technical integration.

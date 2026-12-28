@@ -10,7 +10,7 @@ Python 3 for a static development server. Node.js 20+ for tests. No package inst
 4. Open `http://localhost:8765/look-platform/`.
 5. Choose A · Orbit, B · Atelier or Blend using the layout buttons.
 6. Drag horizontally or focus the stage and press Left/Right to change looks. Click a back look to bring it forward; click the active look or View this look to expand details.
-7. Click a numbered hotspot to focus its associated product row. Click a product row to invoke the host callback/event. The standalone demo announces selection; it does not navigate to a checkout.
+7. Click a numbered hotspot to focus its associated product row. Click a product row to invoke the host callback/event. The QYX demo opens the selected product through the existing storefront product panel; it does not navigate to a checkout.
 8. Save a look; refresh to check this demo's local saved-look persistence.
 9. Open `/` and use the Look Platform link to check the QYXstore entry point.
 10. Stop the server with Ctrl+C.
