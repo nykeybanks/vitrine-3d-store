@@ -1,0 +1,41 @@
+/* Framework-independent typography system. Import fonts.css first. */
+:root {
+  --font-trademark: "QYXTrademarkDisplay", "Orbitron Variable", system-ui, sans-serif;
+  --font-display: "Orbitron Variable", "Inter Variable", system-ui, sans-serif;
+  --font-editorial: "Exo 2 Variable", "Inter Variable", system-ui, sans-serif;
+  --font-interface: "Inter Variable", system-ui, sans-serif;
+  --font-engineering: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --tracking-trademark: .04em;
+  --tracking-display: .025em;
+  --tracking-body: 0em;
+  --type-cinematic: 3rem;
+  --type-hero: 2rem;
+  --type-page: 1.5rem;
+  --type-section: 1.25rem;
+  --type-panel: 1rem;
+  --type-body: 1rem;
+  --type-control: 1rem;
+  --type-meta: .75rem;
+}
+@media (min-width: 48rem) {
+  :root { --type-cinematic: 4.5rem; --type-hero: 3rem; --type-page: 1.875rem; --type-section: 1.375rem; --type-panel: 1.125rem; --type-control: .875rem; }
+}
+@media (min-width: 64rem) {
+  :root { --type-cinematic: 6rem; --type-hero: 4rem; --type-page: 2.25rem; --type-section: 1.5rem; }
+}
+.qyx-ui { font-family: var(--font-interface); font-size: var(--type-body); font-synthesis: none; line-height: 1.5; letter-spacing: var(--tracking-body); }
+.qyx-ui :is(button,input,select,textarea) { font: inherit; }
+.qyx-trademark { font-family: var(--font-trademark); font-weight: 600; letter-spacing: var(--tracking-trademark); line-height: 1.12; }
+.qyx-display { font-family: var(--font-display); font-weight: 600; letter-spacing: var(--tracking-display); line-height: 1.3; }
+.qyx-cinematic { font-size: var(--type-cinematic); }
+.qyx-hero { font-size: var(--type-hero); }
+.qyx-page { font-size: var(--type-page); }
+.qyx-section { font-size: var(--type-section); }
+.qyx-panel { font-size: var(--type-panel); }
+.qyx-editorial { font-family: var(--font-editorial); font-size: var(--type-body); line-height: 1.65; font-weight: 400; }
+.qyx-interface { font-family: var(--font-interface); font-size: var(--type-control); line-height: 1.5; }
+.qyx-engineering { font-family: var(--font-engineering); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; font-weight: 400; }
+.qyx-meta { font-family: var(--font-interface); font-size: var(--type-meta); line-height: 1.5; }
+.qyx-metric { font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.qyx-financial-value { font-family: var(--font-interface); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.qyx-logo { max-inline-size: 100%; block-size: auto; object-fit: contain; }

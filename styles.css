@@ -12,8 +12,8 @@
   --vs-glow: #ffd49a;
   --vs-logo-ink: #efe5cf;
   --vs-ok: #2f9e4f;
-  --vs-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --vs-logo: "Archivo", system-ui, sans-serif;
+  --vs-sans: var(--font-interface);
+  --vs-logo: var(--font-display);
 }
 
 *,
@@ -1161,8 +1161,8 @@ body {
   --vs-glow: #e6c7a0;
   --vs-logo-ink: #ececec;
   --vs-ok: #57c98a;
-  --vs-sans: "Exo 2", system-ui, sans-serif;
-  --vs-logo: "Orbitron", system-ui, sans-serif;
+  --vs-sans: var(--font-interface);
+  --vs-logo: var(--font-display);
   color-scheme: dark;
 }
 

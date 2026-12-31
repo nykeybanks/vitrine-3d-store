@@ -33,7 +33,7 @@ export function initStorefront(store) {
     store.closePanel();
     home.innerHTML = `
       <div class="editorial-hero">
-        <div class="editorial-heading"><p>${content.eyebrow}</p><h1>${content.title}</h1><h2>${content.subtitle}</h2></div>
+        <div class="editorial-heading"><p class="editorial-eyebrow">${content.eyebrow}</p><p class="editorial-collection-title qyx-display">${content.title}</p><h1 class="qyx-trademark qyx-hero">${content.subtitle}</h1></div>
         <div class="editorial-composition">${content.composition}</div>
         <button type="button" class="editorial-cta" data-editorial-action="${content.target}">${content.action}${arrow}</button>
         <span class="editorial-edition">MONOCHROME CANYON — EST. 2026</span>
