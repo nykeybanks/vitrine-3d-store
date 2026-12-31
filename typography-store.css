@@ -1,0 +1,76 @@
+/* QYX Typography Kit v1.0: role mapping, not a palette or logo replacement.
+   Owner confirmed proprietary font ownership for this website on 2026-12-31. */
+.qyx-ui { font-synthesis: none; }
+.qyx-ui :is(button, input, select, textarea) { font-family: var(--font-interface); font-style: normal; }
+
+/* Signature statements are the only storefront use of the static 600 face.
+   Flow-based layout accommodates wrapping, translation and enlarged text. */
+.qyx-ui .editorial-hero { display: flex; flex-direction: column; height: auto; min-height: 0; padding-bottom: 16px; }
+.qyx-ui .editorial-heading { padding: 28px 20px 0; }
+.qyx-ui .editorial-heading .editorial-eyebrow { font: 400 var(--type-meta)/1.5 var(--font-interface); letter-spacing: .1em; }
+.qyx-ui .editorial-heading .editorial-collection-title { margin: 12px 0; color: #e5e4e2; font: 600 var(--type-section)/1.3 var(--font-display); letter-spacing: var(--tracking-display); }
+.qyx-ui .editorial-heading h1 { margin: 0 auto; max-width: 18ch; font: 600 var(--type-hero)/1.12 var(--font-trademark); font-style: normal; letter-spacing: var(--tracking-trademark); text-transform: none; overflow-wrap: anywhere; background: none; color: #eee; filter: none; }
+.qyx-ui .editorial-composition { position: relative; inset: auto; height: clamp(220px, 26vw, 300px); margin: 24px 4%; flex: none; }
+.qyx-ui .editorial-cta { position: static; transform: none; align-self: center; width: auto; max-width: calc(100% - 32px); min-width: 0; margin: 0 16px 16px; padding: 12px 20px; text-align: start; }
+.qyx-ui .editorial-edition { position: static; margin: 0 20px; font-size: var(--type-meta); line-height: 1.5; letter-spacing: .05em; }
+
+/* Technology and collection headings; no synthetic italic display styles. */
+.qyx-ui :is(.editorial-rack > span, .editorial-plinth > span, .editorial-promo strong) { font-family: var(--font-display); font-style: normal; font-weight: 600; letter-spacing: var(--tracking-display); }
+.qyx-ui :is(.vs-catalog-head h2, .vs-bag-dialog h2, .vs-name) { font: 600 var(--type-panel)/1.3 var(--font-display); overflow-wrap: anywhere; }
+.qyx-ui :is(.vs-studio-heading h1, .vs-studio-section-title h2) { font: 600 var(--type-page)/1.3 var(--font-display); }
+.qyx-ui .vs-studio-status h2 { font: 600 var(--type-section)/1.3 var(--font-display); }
+
+/* Communication: explanations and product stories, not controls or amounts. */
+.qyx-ui :is(.editorial-promo span, .vs-catalog-head p:not(.vs-eyebrow), .vs-colour, .vs-studio-status > p:not(.vs-status-chip), .vs-studio-status li, .vs-studio-footnote) { font: 400 var(--type-body)/1.65 var(--font-editorial); }
+
+/* Usability: status, legal/disclaimer text, prices and labels remain Inter. */
+.qyx-ui :is(.editorial-disclaimer, .demo-bar, .vs-status-chip, .vs-eyebrow, .vs-toast, .vs-price, .vs-card-price, .vs-bag-row p) { font-family: var(--font-interface); font-style: normal; }
+.qyx-ui :is(.vs-price, .vs-card-price, .vs-bag-row p) { font-variant-numeric: tabular-nums; }
+.qyx-ui :is(.editorial-brand-nav button, .editorial-mast > b) { font: 500 var(--type-control)/1.5 var(--font-interface); letter-spacing: normal; }
+.qyx-ui :is(.editorial-filters button, .editorial-look-link, .vs-menu button, .vs-catalog-controls label, .vs-catalog-controls input, .vs-catalog-controls select) { font-size: var(--type-control); line-height: 1.5; }
+.qyx-ui :is(.editorial-filters button, .vs-menu button) { white-space: normal; }
+.qyx-ui .editorial-filters { flex-wrap: wrap; border-radius: 16px; }
+/* Reserve separate hit areas for search and bag as font metrics change. */
+.qyx-ui .editorial-mast { padding-right: 144px; }
+.qyx-ui .editorial-brand-nav { gap: clamp(8px, 2vw, 28px); }
+.qyx-ui .editorial-search { position: absolute; top: 16px; right: 76px; width: 44px; min-width: 44px; height: 44px; margin: 0; }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .qyx-ui .editorial-look-link { position: fixed; bottom: 88px; right: 12px; background: #161b20; z-index: 16; }
+  .qyx-ui .editorial-logo { width: 136px; }
+  .qyx-ui .editorial-brand-nav { gap: 8px; }
+  .qyx-ui .editorial-brand-nav button { padding: 0 8px; }
+}
+.qyx-ui .editorial-promo { height: auto; min-height: 210px; }
+.qyx-ui .editorial-promo > div { min-width: 0; }
+.qyx-ui .editorial-promo strong { overflow-wrap: anywhere; }
+.qyx-ui .editorial-promo em { font: 500 var(--type-control)/1.5 var(--font-interface); }
+.qyx-ui .vs-status-chip { font-size: var(--type-meta); line-height: 1.5; }
+
+/* Engineering is reserved for real identifiers and code. */
+.qyx-ui :is(code, pre, .vs-studio-job h3, .vs-studio-job p) { font: 400 .875rem/1.5 var(--font-engineering); overflow-wrap: anywhere; }
+
+/* The independent look component retains fallbacks when embedded elsewhere. */
+.qyx-ui .qlp { --qlp-font: var(--font-interface); --qlp-display: var(--font-display); font-synthesis: none; }
+.qyx-ui .qlp h1 { font-style: normal; font-weight: 600; overflow-wrap: anywhere; }
+.qyx-ui .qlp-stage-title { font-style: normal; font-weight: 600; }
+.qyx-ui .qlp-details > p:not(.qlp-eyebrow):not(.qlp-note) { font: 400 var(--type-body)/1.65 var(--font-editorial); }
+.qyx-ui .host-nav { font-family: var(--font-interface); }
+.qyx-ui .qlp-header nav { flex-wrap: wrap; }
+.qyx-ui :is(.qlp-header button, .qlp-open, .qlp-save) { font-size: var(--type-control); line-height: 1.5; }
+.qyx-ui .qlp-header button { padding: 8px 12px; }
+
+@media (max-width: 760px) {
+  .qyx-ui .editorial-heading { padding: 24px 16px 0; }
+  .qyx-ui .editorial-composition { height: 240px; margin: 24px 5%; }
+  .qyx-ui .editorial-mast > b { display: none; }
+  .qyx-ui .editorial-search { top: 12px; right: 60px; }
+  .qyx-ui .editorial-brand-nav button { padding: 0 8px; }
+  .qyx-ui .editorial-look-link { bottom: 88px; }
+  .qyx-ui .editorial-filters { width: calc(100% - 28px); }
+  .qyx-ui .editorial-filters button { flex: 1 1 auto; padding: 8px 12px; }
+  .qyx-ui .vs-menu button { padding: 8px 4px; }
+  .qyx-ui .vs-catalog-controls { grid-template-columns: minmax(0, 1fr); }
+  .qyx-ui .vs-catalog-head { align-items: start; }
+  .qyx-ui .vs-catalog-head > div { min-width: 0; }
+  .qyx-ui .vs-studio-job-grid { grid-template-columns: minmax(0, 1fr); }
+}
